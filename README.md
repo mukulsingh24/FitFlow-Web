@@ -1,59 +1,115 @@
 # FitFlow Web
 
-[Open FitFlow](https://fitflow9.vercel.app) · [API readiness](https://fitflow-api-v2.vercel.app/ready)
+[Open FitFlow](https://fitflow9.vercel.app) · [My profile](https://fitflow9.vercel.app/#profile) · [Flow Coach](https://fitflow9.vercel.app/#coach) · [Android APK](https://drive.google.com/drive/folders/19Jai9PS5a2k2IpXUQW5QJllu_g9x4fK3) · [API status](https://fitflow-api-v2.vercel.app/ready)
 
-The public homepage explains workouts, nutrition, hydration and progress tracking. It uses the FitFlow 2.1 logo, training image, Manrope typeface and colors. The journal loads only after Firebase confirms a signed-in account. A new account starts with empty logs and editable default targets.
+FitFlow is a fitness journal for workouts, meals, hydration and body weight. Sign in with the same email and password or Google account you use on Android to see your entries on both devices. New accounts start with empty logs and editable goals.
 
-## Using your account
+## Find your way around
 
-Sign in with the same email and password or Google identity as on your phone. Accounts from the earlier standalone website used a different Firebase project and are separate.
+Use the top navigation on desktop or the bottom tabs on mobile. If you open a link to Profile, Coach, Train, Meals or Progress while signed out, FitFlow prompts you to sign in and then opens that section.
 
-- **Home** shows calorie, protein and water rings, weekly training, recent activity and weight trends. Choose **Edit goals** to update your targets.
-- **Train** logs exercises with sets, reps and load, and shows past sessions.
-- **Meals** supports catalog search, custom foods, serving sizes, planned meals and removing meals. Only eaten meals count toward daily totals.
-- **Progress** shows this month’s workouts, sets, reps, training volume and weight history.
-- **[Flow coach](https://fitflow9.vercel.app/#coach)** logs entries from chat, answers questions about today’s totals and looks up nutrition in the FitFlow food catalog.
-- **Profile** shows your account and goals, with shortcuts to weight logging, activity, notifications and sign-out. Open it from the navigation bar or use `/#profile`. If you’re signed out, FitFlow asks you to sign in first.
+| Section | What you can do |
+| --- | --- |
+| [Home](https://fitflow9.vercel.app/#home) | Check calorie, protein and water rings, add food or water, start a workout and review recent activity. |
+| [Train](https://fitflow9.vercel.app/#train) | Record exercises, sets, reps and weights. Pick a day to review past sessions. |
+| [Meals](https://fitflow9.vercel.app/#meals) | Search the food catalog, add custom foods and plan meals. Only meals marked as eaten count toward daily totals. |
+| [Progress](https://fitflow9.vercel.app/#progress) | Review monthly training volume, workouts, sets and reps. Change the date range on the weight chart to compare trends. |
+| [Coach](https://fitflow9.vercel.app/#coach) | Log entries in plain language, look up nutrition and check today’s totals. |
+| [Profile](https://fitflow9.vercel.app/#profile) | View your account, edit nutrition and training goals, log weight, review activity, open notifications or sign out. |
 
-Choose **Install on Android** on the public homepage or at the top of any journal page. On your phone, select **fitflow.apk** in the linked Google Drive folder, download it and open the file to install.
+In **Train** and **Meals**, use the arrows to move one day at a time or select **Today** to return to the current date. The [older profile link](https://fitflow9.vercel.app/profile) also opens the Profile tab.
 
-The website requires connectivity to save changes. It reloads when the tab becomes visible, when connectivity returns, on manual refresh and every 90 seconds while visible. On the phone, refresh or reopen the app to pick up changes. Water reminders, progress photos and guided exercise lessons stay in the mobile app.
+## Install on Android
 
-## Using Flow coach
+1. Choose **Install on Android** on the public homepage or in the header of any journal page. You can access the download before signing in.
+2. On your phone, choose **Download for Android** to open the [Google Drive folder](https://drive.google.com/drive/folders/19Jai9PS5a2k2IpXUQW5QJllu_g9x4fK3). If you’re on a computer, choose **Copy download link** and send the link to your phone.
+3. Select **fitflow.apk**, tap **Download**, then open the file from Downloads and tap **Install**.
+4. Sign in with the same FitFlow account you use on the web.
 
-Sign in and open **Coach**. Send one type of entry at a time. You can group several foods in one meal or several exercises in one workout.
+### Keeping devices in sync
 
-- “I had 2 rotis and 100 g paneer for lunch”
-- “I drank 500 ml water”
-- “I did 3 sets of 8 bench press at 40 kg”
-- “I weigh 72.5 kg”
-- “How much protein is left?”
+Saving requires an internet connection. The website refreshes every 90 seconds while the tab is visible. It also refreshes when you return to the tab, reconnect or press the refresh button. On Android, refresh or reopen the app to pick up changes. Water reminders, progress photos and guided exercise lessons are available in the mobile app.
 
-The coach saves clear entries immediately. It asks for missing details or offers a preview when it needs you to check a serving or an estimate. Select **Undo** on a receipt or type “undo” to remove the latest entry saved in this chat. You can specify yesterday for meals and workouts. Water and weight use the time of saving.
+If your journal looks empty, check which account you used on both devices. Accounts from the earlier standalone website belong to a separate Firebase project.
 
-The coach understands a focused set of fitness phrases in English, with some Hindi words and food aliases. It uses the browser’s local food and exercise lists. Use the manual forms for unsupported items. The last 100 messages stay in memory until you clear the chat, reload or sign out. Only saved entries sync to the app. Clearing the chat keeps those entries.
+## Flow Coach
 
-## Architecture
+**The web coach runs in your browser and uses no LLM API.** Its [TypeScript parser](frontend/lib/coach.ts) recognizes fitness phrases and uses local food and exercise catalogs. It supports English and some Hindi terms and food aliases. For an unsupported entry, use the corresponding journal form.
 
-- Next.js App Router and React with TypeScript in `frontend`.
-- Firebase Auth project `fitflow-app-1f4bd` and its registered FitFlow Web client.
-- The same-origin `/api` handler forwards a limited set of routes and the user's Firebase ID token to the existing [FitFlow FastAPI service](https://fitflow-api-v2.vercel.app). The server source lives in the mobile FitFlow repository under `server`. The old Express folder here is excluded from deployment.
-- FastAPI owns the connection to Neon project `wild-violet-88489535`, branch `main`. Database credentials and service-account keys do not belong in this website.
-- `GET /me` initializes profiles. `POST /v2/sync` exchanges meal and goal records, including microsecond revisions and deletion markers. Workouts, water, weight and notifications use their existing API endpoints. Health timestamps without a timezone are interpreted as UTC before grouping by local date.
-- `frontend/lib/coach.ts` interprets messages in the browser. Chat and manual forms share the same authenticated save path. Meals in a single message sync together, each with its own key and revision. Undo uses those meal keys or the specific water, weight or workout ID returned by the API.
+| To do this | Try sending |
+| --- | --- |
+| Log a meal | “I had 2 rotis and 100 g paneer for lunch” |
+| Add water | “I drank 500 ml water” |
+| Record a workout | “I did 3 sets of 8 bench press at 40 kg” |
+| Log body weight | “I weigh 72.5 kg” |
+| Check a goal | “How much protein is left?” |
+| Look up nutrition | “How many calories in 2 rotis?” |
+
+Send one type of entry at a time. You can group several foods in a meal or several exercises in a workout. Meals and workouts support “yesterday”. Water and weight use the time of saving.
+
+Clear entries save immediately. The coach asks for missing details or shows a preview when a serving or estimate needs confirmation. Choose **Undo** on a receipt to reverse that entry, or type **undo** to reverse the latest saved entry in the chat.
+
+The [chat interface](frontend/app/coach.tsx) keeps up to 100 messages in memory until you clear the chat, reload or sign out. Only structured journal updates go to the FitFlow API. Clearing chat leaves saved entries in your journal.
+
+## Hosting and architecture
+
+| Component | Host | Project or location |
+| --- | --- | --- |
+| Next.js website and API proxy | Vercel | [fit-flow-web](https://fitflow9.vercel.app) · functions in Sydney (`syd1`) |
+| Shared FastAPI backend | Vercel | [fitflow-api-v2](https://fitflow-api-v2.vercel.app/ready) · Sydney (`syd1`) |
+| PostgreSQL database | Neon | Project `wild-violet-88489535`, branch `main` |
+| Email and Google sign-in | Firebase Authentication | Project `fitflow-app-1f4bd` |
+| Android installer | Google Drive | [fitflow.apk folder](https://drive.google.com/drive/folders/19Jai9PS5a2k2IpXUQW5QJllu_g9x4fK3) |
+| Website source | GitHub | [mukulsingh24/FitFlow-Web](https://github.com/mukulsingh24/FitFlow-Web) · branch `main` |
+
+The [web client](frontend/lib/client.ts) sends authenticated requests to the same-origin [Next.js API proxy](frontend/app/api/%5B...path%5D/route.ts). The proxy forwards allowed routes and the Firebase ID token to FastAPI. FastAPI verifies the user and connects to Neon. Its source lives under `server/` in the mobile FitFlow repository.
+
+- `GET /me` initializes the profile.
+- `POST /v2/sync` exchanges meals and goals using microsecond revisions and deletion markers. Foods logged together in chat sync in one request, each with its own key.
+- Workouts, water, weight and notifications use separate endpoints. Undo uses meal keys or the saved workout, water or weight ID. Health timestamps without a timezone are treated as UTC before grouping by local date.
+
+The [legacy Express chat controller](backend/controllers/chatController.js) references Groq and defaults to `llama-3.3-70b-versatile`. The [deployment excludes](.vercelignore) the `backend/` directory. You do not need a Groq key to run the website.
 
 ## Local development
 
-Use Node.js 24 and npm. Set `NEXT_PUBLIC_FITFLOW_KEY` in `frontend/.env.local` to the public Firebase web app API key. The Firebase app ID is `1:843672616688:web:badb4447e60e3f9ff94c35`. Signed-in sessions access real account data.
+Use Node.js 24 and npm. From the repository root, install the frontend dependencies.
 
 ```sh
 cd frontend
 npm ci
-npm run dev
 ```
 
-Without the web key, only the public homepage is available. Run `npm test`, `npm run lint` and `npm run build` from `frontend`. See the [food data credits](frontend/public/NOTICE.txt) and [font license](frontend/public/OFL.txt).
+For sign-in, create `frontend/.env.local` with the Firebase web API key for project `fitflow-app-1f4bd` and web app `1:843672616688:web:badb4447e60e3f9ff94c35`.
+
+```dotenv
+NEXT_PUBLIC_FITFLOW_KEY=your_firebase_web_api_key
+```
+
+Run `npm run dev` from `frontend/` and open [localhost:3000](http://localhost:3000). Without the key, you can still browse the public homepage.
+
+> **Local sessions use the live API.** Signed-in changes affect the account’s real journal. Use a separate test account for development. Keep database credentials and service-account keys out of the frontend.
+
+Run the checks from `frontend/`.
+
+```sh
+npm test
+npm run lint
+npm run build
+```
 
 ## Deployment
 
-The Vercel project is `fit-flow-web`, with root directory `frontend` and the Next.js preset. From the repository root, use `vercel link --project fit-flow-web` and `vercel deploy --prod`. Set the public Firebase web key in Vercel for each environment. Authorize new production domains in Firebase Authentication before using Google sign-in there. The API is an independent Vercel project called `fitflow-api-v2` in Sydney.
+Pushing to `main` on GitHub triggers a production deployment of `fit-flow-web` on Vercel. The project uses the Next.js preset and `frontend/` as its root directory. Set `NEXT_PUBLIC_FITFLOW_KEY` in each Vercel environment and authorize new sign-in domains in Firebase Authentication.
+
+For a manual production deployment, run these commands from the **repository root** with the Vercel CLI.
+
+```sh
+vercel link --project fit-flow-web
+vercel deploy --prod
+```
+
+The FastAPI service and Android APK have separate releases. After a web deployment, check the [live homepage](https://fitflow9.vercel.app), [Profile](https://fitflow9.vercel.app/#profile), **Install on Android** and [API readiness](https://fitflow-api-v2.vercel.app/ready).
+
+## Credits
+
+[Food data credits](frontend/public/NOTICE.txt) · [Manrope font license](frontend/public/OFL.txt)
