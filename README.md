@@ -1,135 +1,40 @@
-## FitFlow – AI‑Powered Fitness Companion
+# FitFlow Web
 
-FitFlow is a personal fitness companion web app that combines trackers, analytics and AI to help users stay on top of their health goals. The project contains a full frontend and backend that you built from scratch:
+[Open FitFlow](https://fitflow9.vercel.app) · [API readiness](https://fitflow-api-v2.vercel.app/ready)
 
-- Modern, animated UI with glassmorphism and gradients
-- Firebase authentication (email/password + Google) with email verification
-- Fitness tools (BMI, calories, water, food logging)
+The responsive web companion to FitFlow 2.1 uses the mobile app’s logo, training image, Manrope typeface, exercise list and food catalog. Visitors can try a sample journal without signing in. The sample lives in memory and is discarded when they reload or sign in.
 
----
+## Using your account
 
-## 1. What This Project Includes
+Sign in with the same email and password or Google identity as on your phone. Accounts from the earlier standalone website used a different Firebase project and are separate.
 
-- Complete authentication flow (register, login, forgot password, verification)
-- User dashboard that summarizes goals and quick actions
-- Multiple fitness utilities (BMI calculator, food tracker, water tracker, etc.)
-- AI integrations (FitBro chat and smart food analysis)
-- Profile management and basic admin mode
-- Production‑ready backend
----
+- **Home** shows calorie, protein and water rings, weekly training, recent activity and weight trends. Use the sliders to edit nutrition and training goals.
+- **Train** logs exercises with sets, reps and load, and shows past sessions.
+- **Meals** supports catalog search, custom foods, serving sizes, planned meals and removing meals. Only eaten meals count toward daily totals.
+- **Progress** shows this month’s workouts, sets, reps, training volume and weight history.
 
-## 2. Core Features
+The website requires connectivity to save changes. It reloads when the tab becomes visible, when connectivity returns, on manual refresh and every 90 seconds while visible. On the phone, refresh or reopen the app to pick up changes. Device reminders, progress photos and the on-device coach stay in the app.
 
-### 2.1 Authentication & Onboarding
-- Email/password registration and login using Firebase Auth
-- Google sign‑in option
-- Email verification screen and redirect logic
-- Forgot password flow using password‑reset emails
+## Architecture
 
-### 2.2 Dashboard
-- Personalized dashboard for logged‑in users
-- Shows greetings, quick stats, and entry points into trackers
-- Uses persisted theme and profile data from local storage
+- Next.js App Router and React with TypeScript in `frontend`.
+- Firebase Auth project `fitflow-app-1f4bd` and its registered FitFlow Web client.
+- The same-origin `/api` handler forwards a limited set of routes and the user's Firebase ID token to the existing [FitFlow FastAPI service](https://fitflow-api-v2.vercel.app). The server source lives in the mobile FitFlow repository under `server`. The old Express folder here is excluded from deployment.
+- FastAPI owns the connection to Neon project `wild-violet-88489535`, branch `main`. Database credentials and service-account keys do not belong in this website.
+- `GET /me` initializes profiles. `POST /v2/sync` exchanges meal and goal records, including microsecond revisions and deletion markers. Workouts, water, weight and notifications use their existing API endpoints. Health timestamps without a timezone are interpreted as UTC before grouping by local date.
 
-### 2.3 BMI & Body Metrics
-- Dedicated BMI calculator page
-- Users can enter height and weight to calculate BMI
-- Displays BMI category feedback and simple guidance
+## Local development
 
-### 2.4 Food Tracker (AI Image Nutrition)
-- Upload a food image and send it to the backend
-- Backend uses Fit Vision models to:
-	- Recognize the dish
-	- Estimate calories and macros
-	- Return a clean JSON response with nutritional info and tips
-- Frontend shows a structured card with name, calories, macros and suggestions
+Use Node.js 24 and npm. Set `NEXT_PUBLIC_FITFLOW_KEY` in `frontend/.env.local` to the public Firebase web app API key. The Firebase app ID is `1:843672616688:web:badb4447e60e3f9ff94c35`. Existing signed-in sessions access real account data. Use demo mode for UI development.
 
-### 2.5 Form Checker / Smart Assistant
-- A page where users submit form inputs (e.g. habits or plans)
-- Backend sends the prompt to Fit to analyze and return suggestions
-- Designed as a flexible “smart checker” that can be extended to other use cases
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-### 2.6 Water / Hydration Tracker
-- Simple UI to log water intake across the day
-- Visual progress towards daily target
-- Works alongside other health metrics for a complete view
+Without the web key, only the demo is available. Run `npm test`, `npm run lint` and `npm run build` from `frontend`. See the [food data credits](frontend/public/NOTICE.txt) and [font license](frontend/public/OFL.txt).
 
-### 2.7 Steps / Motivation Page
-- Landing/steps page that explains the app’s benefits in stages
-- Uses animations and cards to show “step‑by‑step” how FitFlow helps users
+## Deployment
 
-### 2.8 Profile & Theme
-- Profile page to save name, basic details and preferences
-- Uses local storage to persist user data per browser
-- Light/dark theme toggle with smooth UI transitions
-
-### 2.9 Admin Mode (Local)
-- Simple admin flag stored in local storage
-- Allows you to log in as an “admin” without a real Firebase account
-- Useful for showcasing the app without creating extra users
-
-### 2.10 FitBro AI Chat (Backend)
-- Chat endpoint that uses Fit and a custom system prompt
-- Behaves like a motivating fitness buddy (“FitBro”) with:
-	- Workout advice
-	- Nutrition tips
-	- Encouraging, casual tone
-
----
-
-## 3. Tech Stack
-
-- **Frontend**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4
-- **Backend**: Node.js, Express
-- **Auth & Data**: Firebase Auth (client‑side)
-- **Other**: dotenv, JWT (for future expansion), CORS
-
----
-
-## 4. Main Screens & Flows
-
-- **Auth Screens**
-	- `/auth/register` – user registration with validation
-	- `/auth/login` – login with email/password or Google
-	- `/auth/forgot` – send reset password email
-	- `/auth/verification` – check verification state and redirect
-
-- **Core App Pages**
-	- `/dashboard` – central hub, quick entry into features
-	- `/bmi` & legacy `pages/bmi` – BMI calculator
-	- `/foodtracker` & legacy `pages/foodtracker` – AI food analysis
-	- `pages/calorie` – calorie‑focused utilities (legacy route)
-	- `pages/tracker` – additional tracker/summary (legacy route)
-	- `/profile` & legacy `pages/profile` – profile and preferences
-	- `pages/home` – marketing/landing style home
-	- `/steps` & `/water` – motivational and hydration tools
-
-- **Backend API**
-	- `POST /api/chat` – FitBro AI chat
-	- `POST /api/food/analyze` – food image nutrition analysis
-	- `POST /api/form` – form checker / text analysis
-
----
-
-## 5. How It Works (High Level)
-
-1. Frontend handles all UI, routing and user interaction in Next.js.
-2. Firebase secures user auth and email flows.
-3. Backend (Express) exposes AI endpoints (`/api/chat`, `/api/food`, `/api/form`).
-4. Backend calls Fit models with carefully designed prompts and returns structured JSON.
-5. Frontend renders the AI responses into rich cards, charts and helper text.
-
----
-
-## 6. Future Scope & Improvements
-
-You can extend FitFlow in many directions:
-
-- **Deeper Analytics** – long‑term charts and AI summaries for trends
-- **Workout Planner** – AI‑generated routines, schedules and reminders
-- **Nutrition Planning** – meal plans, grocery lists, macro‑based suggestions
-- **Social & Gamification** – leaderboards, streaks, badges and challenges
-- **Integrations** – sync with wearables (Google Fit, Apple Health, etc.)
-- **Smarter AI Controls** – in‑app AI on/off toggle, rate‑limits, caching and quotas
-
----
+The Vercel project is `fit-flow-web`, with root directory `frontend` and the Next.js preset. From the repository root, use `vercel link --project fit-flow-web` and `vercel deploy --prod`. Set the public Firebase web key in Vercel for each environment. Authorize new production domains in Firebase Authentication before using Google sign-in there. The API is an independent Vercel project called `fitflow-api-v2` in Sydney.

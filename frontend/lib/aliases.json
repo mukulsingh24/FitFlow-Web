@@ -1,0 +1,131 @@
+{
+  "White rice (raw)": [
+    "uncooked white rice"
+  ],
+  "Brown rice (raw)": [
+    "uncooked brown rice"
+  ],
+  "Rice": [
+    "white rice",
+    "cooked rice",
+    "chawal",
+    "steamed rice"
+  ],
+  "Brown rice": [
+    "cooked brown rice",
+    "brown chawal"
+  ],
+  "Roti": [
+    "chapati",
+    "chapatti",
+    "phulka"
+  ],
+  "Curd": [
+    "dahi",
+    "yogurt",
+    "yoghurt"
+  ],
+  "Milk": [
+    "doodh"
+  ],
+  "Chana masala": [
+    "chole",
+    "chhole"
+  ],
+  "Chickpeas": [
+    "kabuli chana"
+  ],
+  "Paneer": [
+    "cottage cheese"
+  ],
+  "Egg": [
+    "boiled egg",
+    "anda"
+  ],
+  "Pani puri": [
+    "golgappa",
+    "puchka",
+    "panipuri"
+  ],
+  "Poppadom": [
+    "papad",
+    "papadum"
+  ],
+  "Whey protein": [
+    "protein powder",
+    "whey concentrate",
+    "whey protein powder"
+  ],
+  "Peanut butter": [
+    "peanutbutter",
+    "groundnut butter"
+  ],
+  "Oats": [
+    "oatmeal rolled oats"
+  ],
+  "Soya chunks": [
+    "soy chunks",
+    "soya nuggets",
+    "nutri"
+  ],
+  "Besan chilla": [
+    "besan cheela"
+  ],
+  "Moong dal chilla": [
+    "moong dal cheela"
+  ],
+  "Chaas": [
+    "buttermilk"
+  ],
+  "Atta": [
+    "whole wheat flour"
+  ],
+  "Besan": [
+    "gram flour"
+  ],
+  "Ghee": [
+    "clarified butter"
+  ],
+  "Butter": [
+    "makhan",
+    "makkhan"
+  ],
+  "Jaggery": [
+    "gur",
+    "gud"
+  ],
+  "Chai": [
+    "milk tea"
+  ],
+  "Khichdi": [
+    "khichadi",
+    "khichri",
+    "moong dal khichdi"
+  ],
+  "Bhindi masala": [
+    "okra",
+    "ladies finger"
+  ],
+  "Makhana": [
+    "fox nuts"
+  ],
+  "Poha": [
+    "flattened rice"
+  ],
+  "Puri": [
+    "poori"
+  ],
+  "Almonds": [
+    "badam"
+  ],
+  "Peanuts": [
+    "groundnuts",
+    "moongfali"
+  ],
+  "Cashews": [
+    "kaju"
+  ],
+  "Flax seeds": [
+    "alsi"
+  ]
+}

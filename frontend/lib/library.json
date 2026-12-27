@@ -1,0 +1,115 @@
+{
+  "Push": [
+    "Bench Press",
+    "Incline Dumbbell Press",
+    "Machine Shoulder Press",
+    "Dumbbell Lateral Raises",
+    "Rope Pushdown",
+    "Overhead Tricep Extension",
+    "Chest Fly",
+    "Push Ups"
+  ],
+  "Pull": [
+    "Wide Grip Lat Pulldown",
+    "Seated Cable Row",
+    "Chest Supported Row",
+    "EZ Bar Curl",
+    "Wrist Twist",
+    "Face Pull",
+    "Hammer Curl",
+    "Pull Ups"
+  ],
+  "Legs": [
+    "Squat",
+    "Wide Stance Leg Press",
+    "Leg Extension",
+    "Weighted Lunges",
+    "Calf Raises",
+    "Leg Curl",
+    "Romanian Deadlift",
+    "Hip Thrust"
+  ],
+  "Chest": [
+    "Bench Press",
+    "Incline Dumbbell Press",
+    "Decline Bench Press",
+    "Chest Press Machine",
+    "Cable Fly",
+    "Pec Deck",
+    "Push Ups"
+  ],
+  "Back": [
+    "Lat Pulldown",
+    "Seated Cable Row",
+    "Barbell Row",
+    "Chest Supported Row",
+    "Single Arm Dumbbell Row",
+    "Pull Ups",
+    "Face Pull"
+  ],
+  "Arms": [
+    "Barbell Curl",
+    "Dumbbell Curl",
+    "Hammer Curl",
+    "Preacher Biceps Curl",
+    "Rope/Bar Pushdown",
+    "Skull Crushers",
+    "Preacher Hammer Curl",
+    "Overhead Tricep Extension",
+    "Reverse Grip Curl"
+  ],
+  "Abs": [
+    "Crunches",
+    "Cable Crunch",
+    "Leg Raises",
+    "Hanging Leg Raises",
+    "Plank",
+    "Russian Twist",
+    "Ab Wheel Rollout"
+  ],
+  "Shoulders": [
+    "Shoulder Press",
+    "Lateral Raises",
+    "Reverse Fly",
+    "Overhead Press",
+    "Dumbbell Shoulder Press",
+    "Arnold Press",
+    "Front Raises",
+    "Cable Lateral Raise",
+    "Machine Shoulder Press",
+    "Shrugs"
+  ],
+  "Biceps": [
+    "Dumbbell Curl",
+    "Hammer Curl",
+    "Preacher Biceps Curl"
+  ],
+  "Triceps": [
+    "Rope Pushdown",
+    "Overhead Tricep Extension",
+    "Skull Crushers"
+  ],
+  "Glutes": [
+    "Hip Thrust",
+    "Romanian Deadlift",
+    "Weighted Lunges"
+  ],
+  "Quads": [
+    "Leg Extension",
+    "Squat",
+    "Wide Stance Leg Press"
+  ],
+  "Hamstrings": [
+    "Leg Curl",
+    "Romanian Deadlift",
+    "Glute Bridge"
+  ],
+  "Calves": [
+    "Calf Raises",
+    "Seated Calf Raises",
+    "Single Leg Calf Raises"
+  ],
+  "Rest": [
+    "Rest Day Log"
+  ]
+}

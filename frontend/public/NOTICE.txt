@@ -1,0 +1,19 @@
+Manrope is distributed under the SIL Open Font License. See OFL.txt.
+https://github.com/google/fonts/tree/main/ofl/manrope
+
+Nutrition values are estimates per stated serving. Compare packaged foods to the current label.
+• 63 Indian recipes are from Katori, Indian Food Nutrition Dataset, using USDA FoodData Central. Home-style servings were converted from CSV to JSON.
+https://getkatori.com/data
+https://creativecommons.org/licenses/by/4.0/
+• FitFlow estimated 116 more Indian dishes from typical ingredient quantities and serving sizes. Recipes, oil and cooked weights vary. Ingredient values for these recipes and selected basics were scaled and rounded from the Indian Food Nutrition Database by prabhubng (CC0), existing basic servings and representative product labels.
+https://github.com/prabhubng/indian-nutrition-data
+https://creativecommons.org/publicdomain/zero/1.0/
+• Packaged basics use approximate portions. Scoop sizes and nutrient values vary by product. Reference examples for whey, peanut butter and soya chunks
+https://www.optimumnutrition.co.in/blogs/all/how-many-grams-is-a-scoop-of-protein-powder
+https://myfitness.in/collections/all/products/myfitness-peanut-butter-squeezy-natural-unsweetened-25-protein-smooth-zero-sugar-peanut-butter-spread
+https://www.bigbasket.com/pd/257382/nutrela-soya-chunks-1-kg-pouch/
+• Menu selections use India serving data. Values can vary with outlet, region and recipe. Names identify the products and do not indicate an endorsement.
+https://mcdindia.com/wp-content/uploads/2025/12/product-nutritional-information-bookletpdf.pdf
+https://d1rgpf387mknul.cloudfront.net/1784611238pdfNI21Jul26pdf
+https://www.pizzahut.co.in/order/pdfs/in/nutritionals.6875af05163a32efc1bd637ee7bdfab4.pdf
+https://proteinpermeal.com/chains/kfc-india
