@@ -8,11 +8,14 @@ The public homepage explains workouts, nutrition, hydration and progress trackin
 
 Sign in with the same email and password or Google identity as on your phone. Accounts from the earlier standalone website used a different Firebase project and are separate.
 
-- **Home** shows calorie, protein and water rings, weekly training, recent activity and weight trends. Use the sliders to edit nutrition and training goals.
+- **Home** shows calorie, protein and water rings, weekly training, recent activity and weight trends. Choose **Edit goals** to update your targets.
 - **Train** logs exercises with sets, reps and load, and shows past sessions.
 - **Meals** supports catalog search, custom foods, serving sizes, planned meals and removing meals. Only eaten meals count toward daily totals.
 - **Progress** shows this month’s workouts, sets, reps, training volume and weight history.
 - **[Flow coach](https://fitflow9.vercel.app/#coach)** logs entries from chat, answers questions about today’s totals and looks up nutrition in the FitFlow food catalog.
+- **Profile** shows your account and goals, with shortcuts to weight logging, activity, notifications and sign-out. Open it from the navigation bar or use `/#profile`. If you’re signed out, FitFlow asks you to sign in first.
+
+Choose **Install on Android** on the public homepage or at the top of any journal page. On your phone, select **fitflow.apk** in the linked Google Drive folder, download it and open the file to install.
 
 The website requires connectivity to save changes. It reloads when the tab becomes visible, when connectivity returns, on manual refresh and every 90 seconds while visible. On the phone, refresh or reopen the app to pick up changes. Water reminders, progress photos and guided exercise lessons stay in the mobile app.
 

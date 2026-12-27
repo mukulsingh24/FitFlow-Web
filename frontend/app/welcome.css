@@ -9,7 +9,6 @@
 .welcome .topbar,
 .siteLinks,
 .heroActions,
-.heroActions a,
 .welcome footer,
 .featureDetail .text {
   display: flex;
@@ -24,10 +23,7 @@
   font-size: 28px;
 }
 .siteLinks {
-  gap: 40px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  gap: clamp(15px, 2.5vw, 36px);
   font-size: 15px;
   font-weight: 700;
 }
@@ -115,7 +111,8 @@
   margin: 22px 0 32px;
 }
 .heroActions {
-  gap: 28px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 .heroActions .btn {
   gap: 15px;
@@ -123,17 +120,20 @@
   font-size: 16px;
   height: 54px;
 }
-.heroActions a {
+.heroActions .installAndroid {
   gap: 8px;
   font-size: 15px;
   font-weight: 700;
-  padding: 12px 0;
+  padding: 0 22px;
+  min-height: 54px;
+  border-color: #ffffff88;
+  background: #112d2899;
 }
-.heroActions a svg {
+.heroActions .installAndroid svg {
   width: 17px;
   transition: transform 0.2s;
 }
-.heroActions a:hover svg {
+.heroActions .installAndroid:hover svg {
   transform: translateY(3px);
 }
 .welcome main h2 {
@@ -452,9 +452,6 @@
   .heroCopy {
     padding: 44px 5%;
   }
-  .heroActions {
-    gap: 20px;
-  }
   .hero p {
     max-width: 342px;
   }
@@ -465,16 +462,13 @@
     gap: 6%;
   }
 }
-@media (max-width: 700px) {
-  .welcomeWidth {
-    width: min(92%, 560px);
-  }
+@media (max-width: 780px) {
   .siteLinks {
     display: none;
   }
   .mobileMenu {
     display: flex;
-    width: 30px;
+    width: 40px;
     height: 42px;
   }
   .mobileMenu svg {
@@ -482,6 +476,7 @@
     height: 24px;
   }
   .siteLinks.open {
+    position: absolute;
     display: grid;
     gap: 0;
     width: 100%;
@@ -494,6 +489,11 @@
   }
   .siteLinks a {
     padding: 14px 0;
+  }
+}
+@media (max-width: 700px) {
+  .welcomeWidth {
+    width: min(92%, 560px);
   }
   .welcome .account {
     gap: 12px;
@@ -547,19 +547,21 @@
     max-width: 430px;
   }
   .heroActions {
-    gap: 18px;
+    gap: 10px;
   }
   .heroActions .btn {
     height: 46px;
     font-size: 14px;
-    padding: 0 18px;
-    gap: 10px;
+    padding: 0 14px;
+    gap: 6px;
   }
-  .heroActions a {
+  .heroActions .installAndroid {
+    padding: 0 12px;
+    min-height: 46px;
     font-size: 13px;
     gap: 5px;
   }
-  .heroActions a svg {
+  .heroActions .installAndroid svg {
     width: 15px;
   }
   .welcome main h2 {
@@ -638,17 +640,8 @@
   }
 }
 @media (max-width: 380px) {
-  .heroActions {
-    gap: 12px;
-  }
-  .heroActions .btn {
-    padding: 0 13px;
-  }
-  .heroActions a {
-    font-size: 12px;
-  }
-  .heroActions a svg {
-    display: none;
+  .heroActions > button {
+    width: 100%;
   }
   .feature {
     padding: 14px;

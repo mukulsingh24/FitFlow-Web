@@ -28,13 +28,12 @@ import {
   type Data,
   type Workout,
 } from "@/lib/fitness";
-export type View = "home" | "train" | "meals" | "progress" | "coach";
+import type { View } from "./navigation";
 export type Modal =
   | "food"
   | "water"
   | "weight"
   | "workout"
-  | "profile"
   | "goals"
   | "activity"
   | "alerts";
@@ -94,12 +93,8 @@ function Daily({ data, now, open, go }: Context) {
     <section className="card daily">
       <div className="between">
         <h2>Daily goals</h2>
-        <button
-          className="circle"
-          aria-label="Edit goals"
-          onClick={() => open("goals")}
-        >
-          <SlidersHorizontal />
+        <button className="text editGoals" onClick={() => open("goals")}>
+          <SlidersHorizontal /> Edit goals
         </button>
       </div>
       {!hasGoals && (
@@ -143,7 +138,12 @@ function Daily({ data, now, open, go }: Context) {
     </section>
   );
 }
-export function Week({ data, now, go }: Context) {
+export function Week({
+  data,
+  now,
+  go,
+  selected,
+}: Context & { selected?: string }) {
   const days = week(now),
     today = day(now),
     logs = trained(data.workouts, today);
@@ -164,6 +164,7 @@ export function Week({ data, now, go }: Context) {
             <button
               key={date}
               onClick={() => go("train", date)}
+              aria-pressed={selected ? selected === date : undefined}
               aria-label={fmt(d) + (done ? ", trained" : "")}
               className={done ? "done" : date === today ? "today" : ""}
             >
@@ -306,12 +307,8 @@ export function WeightChart({ data, open, now }: Context) {
     <section className="card weight">
       <div className="between">
         <h2>Body weight</h2>
-        <button
-          onClick={() => open("weight")}
-          className="circle"
-          aria-label="Log weight"
-        >
-          <Plus />
+        <button onClick={() => open("weight")} className="text">
+          <Plus /> Log weight
         </button>
       </div>
       <div className="between readings">
@@ -416,11 +413,19 @@ export function WeightChart({ data, open, now }: Context) {
     </section>
   );
 }
-export function WorkoutList({ items }: { items: Workout[] }) {
+export function WorkoutList({
+  items,
+  monthly = false,
+}: {
+  items: Workout[];
+  monthly?: boolean;
+}) {
   return (
     <section className="card">
       <h2>Workouts</h2>
-      {!items.length && <p>No workouts logged for this date.</p>}
+      {!items.length && (
+        <p>No workouts logged {monthly ? "this month" : "for this date"}.</p>
+      )}
       {items.map((w) => (
         <details key={w.id}>
           <summary className="row">

@@ -150,6 +150,14 @@ nav a,
   height: 82px;
   position: relative;
 }
+.journalHeader {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+html:has(.journalHeader) {
+  scroll-padding-top: 88px;
+}
 .brand {
   font-size: 27px;
   gap: 10px;
@@ -162,15 +170,12 @@ nav a,
   border-radius: 12px;
 }
 nav {
-  gap: 10px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  gap: 3px;
 }
 nav a {
-  font-size: 15px;
-  gap: 9px;
-  padding: 12px 19px;
+  font-size: 14px;
+  gap: 7px;
+  padding: 12px 13px;
   border-radius: 50px;
   color: var(--muted);
   font-weight: 700;
@@ -182,6 +187,14 @@ nav a[aria-current] {
 }
 .account {
   gap: 22px;
+}
+.bar .account {
+  gap: 3px;
+}
+.bar .account > button:not(.installAndroid) {
+  width: 40px;
+  height: 42px;
+  border-radius: 50%;
 }
 .account .btn {
   height: 43px;
@@ -201,8 +214,9 @@ nav a[aria-current] {
   height: 8px;
   background: var(--peach);
   position: absolute;
-  right: 0;
-  top: 0;
+  right: 8px;
+  top: 9px;
+  box-shadow: 0 0 0 2px white;
   border-radius: 50%;
 }
 .intro {
@@ -319,6 +333,124 @@ main.wrap {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.installAndroid {
+  background: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 40px;
+  color: white;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 0 15px;
+  min-height: 42px;
+  gap: 7px;
+}
+.installAndroid svg {
+  color: var(--lime);
+  width: 17px;
+}
+.installGuide {
+  display: grid;
+  gap: 14px;
+  color: var(--ink);
+  text-align: left;
+}
+.installGuide h2,
+.installGuide ol {
+  margin: 0;
+}
+.installGuide ol {
+  padding-left: 21px;
+  line-height: 1.6;
+  font-weight: 550;
+}
+.installGuide li {
+  padding-left: 5px;
+  margin-bottom: 9px;
+}
+.installGuide li::marker {
+  color: var(--green);
+  font-weight: 800;
+}
+.installGuide .appDownload {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 28px;
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+}
+.installGuide button {
+  min-height: 40px;
+}
+.journalStatus {
+  display: grid;
+  justify-items: center;
+  padding: 10vh 0;
+  gap: 15px;
+}
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  background: var(--ink);
+  color: white;
+  overflow-wrap: anywhere;
+}
+.identity .circle {
+  width: 60px;
+  height: 60px;
+  font-size: 26px;
+  font-weight: 800;
+}
+.identity > div {
+  flex: 1 1 145px;
+  min-width: 0;
+}
+.identity small {
+  display: block;
+  margin-top: 5px;
+  color: #d1e4dc;
+}
+.identity .btn {
+  flex: 1 0 auto;
+  max-width: 100%;
+  height: 42px;
+  border-color: #ffffff55;
+  font-size: 14px;
+  padding: 0 16px;
+}
+.profileGoals {
+  align-self: stretch;
+}
+.profileGoals .row {
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.profileGoals h3 {
+  font-size: 16px;
+  margin: 18px 0 0;
+}
+.profileGoals dl div {
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 16px;
+}
+.profileGoals dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.profileGoals dd {
+  margin: 3px 0 0;
+  font-weight: 800;
+  font-size: 18px;
+}
+.shortcuts .row > svg {
+  color: var(--muted);
+}
+.card .text {
+  min-height: 40px;
+}
 .daily {
   background: var(--ink);
   color: white;
@@ -327,8 +459,8 @@ main.wrap {
 .daily .outline {
   border-color: #ffffff55;
 }
-.daily .circle {
-  background: #ffffff13;
+.daily .editGoals {
+  color: var(--lime);
 }
 .daily .targetHint {
   display: block;
@@ -436,6 +568,10 @@ main.wrap {
 .days .today span {
   background: var(--ink);
   color: white;
+}
+.days button[aria-pressed="true"] span {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 .days svg {
   stroke-width: 2.5;
@@ -585,8 +721,15 @@ select {
   padding: 0 10px;
 }
 .dates {
-  gap: 16px;
+  gap: 8px;
   margin-bottom: 18px;
+}
+.dates button {
+  min-height: 40px;
+  min-width: 40px;
+}
+.dates .text {
+  padding-inline: 6px;
 }
 .dates input[type="date"] {
   max-width: 185px;
@@ -635,6 +778,7 @@ details > p {
   background: var(--ink);
 }
 .toast {
+  pointer-events: none;
   position: fixed;
   bottom: 30px;
   left: 50%;
@@ -651,7 +795,7 @@ details > p {
 }
 dialog {
   padding: 0;
-  color: inherit;
+  color: var(--ink);
   border: 0;
   border-radius: 26px;
   width: min(465px, 94vw);
@@ -773,10 +917,14 @@ input[type="checkbox"] {
 }
 @media (hover: hover) {
   nav a:not([aria-current]):hover,
-  .circle:hover {
+  .bar .account > button:not(.installAndroid):hover,
+  button.circle:hover {
     background: var(--haze);
   }
-  .daily .circle:hover,
+  .installAndroid:hover {
+    background: var(--green);
+  }
+  .identity .btn:hover,
   .daily .outline:hover {
     background: #ffffff24;
   }
@@ -799,7 +947,7 @@ input[type="checkbox"] {
     opacity: 0.76;
   }
 }
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
   :root {
     --pad: 22px;
     --gap: 16px;
@@ -811,7 +959,11 @@ input[type="checkbox"] {
     gap: 0;
   }
   nav a {
-    padding: 11px 14px;
+    padding: 11px 9px;
+    gap: 5px;
+  }
+  nav a svg {
+    width: 17px;
   }
   .account {
     gap: 14px;
@@ -836,7 +988,20 @@ input[type="checkbox"] {
     min-height: 144px;
   }
 }
+@media (min-width: 851px) and (max-width: 1030px) {
+  nav a {
+    flex-direction: column;
+    font-size: 13px;
+    min-width: 65px;
+    border-radius: 16px;
+    padding: 7px;
+    gap: 3px;
+  }
+}
 @media (max-width: 850px) {
+  html:has(.journalHeader) {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
   .wrap {
     width: min(92%, 650px);
   }
@@ -865,11 +1030,10 @@ input[type="checkbox"] {
   }
   nav {
     position: fixed;
-    top: auto;
     bottom: 0;
     left: 0;
-    transform: none;
-    justify-content: space-evenly;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     background: white;
     width: 100%;
     padding: 9px 0 calc(9px + env(safe-area-inset-bottom));
@@ -879,27 +1043,28 @@ input[type="checkbox"] {
   nav a {
     display: grid;
     justify-items: center;
-    font-size: 12px;
+    font-size: clamp(10px, 3vw, 12px);
     gap: 4px;
     padding: 0;
-    min-width: 70px;
+    min-width: 0;
   }
   nav a[aria-current] {
     background: none;
   }
   nav a svg {
     box-sizing: content-box;
-    padding: 6px 20px;
+    width: 20px;
+    padding: 6px min(4vw, 20px);
   }
   nav a[aria-current] svg {
     background: var(--lime);
     border-radius: 24px;
   }
   main.wrap {
-    padding-bottom: 115px;
+    padding-bottom: calc(105px + env(safe-area-inset-bottom));
   }
   .toast {
-    bottom: 94px;
+    bottom: calc(94px + env(safe-area-inset-bottom));
   }
 }
 @media (max-width: 540px) {
@@ -919,6 +1084,19 @@ input[type="checkbox"] {
   .brand span {
     width: 38px;
     height: 38px;
+  }
+  .bar .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .bar .brand span {
+    height: 33px;
+    width: 33px;
+  }
+  .bar .installAndroid {
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 12px;
   }
   .account .btn {
     height: 39px;
@@ -953,9 +1131,14 @@ input[type="checkbox"] {
   .daily {
     padding: 17px 19px 20px;
   }
-  .daily .circle {
-    width: 34px;
-    height: 34px;
+  .dates {
+    gap: 5px;
+  }
+  .profileGoals dl div {
+    padding: 12px;
+  }
+  .profileGoals dd {
+    font-size: 16px;
   }
   .dials {
     margin: 14px 0 21px;
@@ -1024,6 +1207,19 @@ input[type="checkbox"] {
   }
 }
 @media (max-width: 380px) {
+  .bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar .brand span {
+    width: 39px;
+    height: 39px;
+  }
+  .intro .btn {
+    font-size: 13px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
   .intro h1 {
     font-size: 23px;
   }

@@ -258,14 +258,6 @@
   font-size: 13px;
 }
 @media (min-width: 851px) and (max-width: 1030px) {
-  .bar nav a {
-    gap: 6px;
-    padding: 10px 11px;
-    font-size: 14px;
-  }
-  .bar nav a svg {
-    width: 17px;
-  }
   .coachLayout {
     grid-template-columns: minmax(0, 1fr) 260px;
     gap: 14px;
@@ -277,13 +269,6 @@
 @media (max-width: 850px) {
   .coachSide {
     display: none;
-  }
-  .bar nav a {
-    min-width: 0;
-    width: 20%;
-  }
-  .bar nav a svg {
-    padding: 6px 16px;
   }
   .coachLayout {
     display: block;

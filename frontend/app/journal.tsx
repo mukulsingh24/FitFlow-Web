@@ -4,16 +4,14 @@ import { signOut, type User } from "firebase/auth";
 import {
   Bell,
   CalendarDays,
-  ChartNoAxesCombined,
+  ChevronLeft,
+  ChevronRight,
   Check,
   Sparkles,
-  Dumbbell,
-  House,
-  LogOut,
+  LoaderCircle,
   Plus,
   RefreshCw,
   Trash2,
-  Utensils,
 } from "lucide-react";
 import { auth, load, change, type Action } from "@/lib/client";
 import {
@@ -22,10 +20,13 @@ import {
   meals,
   totals,
   nutrients,
+  shift,
   summary,
   type Data,
 } from "@/lib/fitness";
-import { AppDownload, Brand, Dialog, Loading } from "./shared";
+import { Brand, Dialog, InstallAndroid } from "./shared";
+import { tabs, journalView, type View } from "./navigation";
+import { Profile } from "./profile";
 import { Coach } from "./coach";
 import { HealthForm, MealForm, Targets, WorkoutForm } from "./forms";
 import {
@@ -35,17 +36,9 @@ import {
   Week,
   Banner,
   WorkoutList,
-  type View,
   type Modal,
 } from "./dashboard";
 
-const nav = [
-  ["home", "Home", House],
-  ["train", "Train", Dumbbell],
-  ["meals", "Meals", Utensils],
-  ["progress", "Progress", ChartNoAxesCombined],
-  ["coach", "Coach", Sparkles],
-] as const;
 export default function Journal({ user }: { user: User }) {
   async function leave() {
     history.replaceState(null, "", "/");
@@ -101,17 +94,18 @@ export default function Journal({ user }: { user: User }) {
   useEffect(() => {
     const route = () => {
       const target = window.location.hash.slice(1);
-      viewAs(nav.find(([k]) => k === target)?.[0] ?? "home");
+      viewAs(journalView(target) ?? "home");
+      notify("");
+      show(null);
+      warn("");
       window.scrollTo(0, 0);
     };
     const initialize = () => {
       const legacy = new URLSearchParams(location.search).get("open");
-      if (legacy) {
-        const tab = nav.find(([k]) => k === legacy);
-        history.replaceState(null, "", "/#" + (tab?.[0] ?? "home"));
-        if (legacy === "water" || legacy === "profile") show(legacy);
-      }
+      if (legacy)
+        history.replaceState(null, "", "/#" + (journalView(legacy) ?? "home"));
       route();
+      if (legacy === "water") show("water");
     };
     const initial = setTimeout(initialize, 0);
     window.addEventListener("hashchange", route);
@@ -133,6 +127,7 @@ export default function Journal({ user }: { user: User }) {
     }
   }
   function go(v: View, d = day(now)) {
+    notify("");
     pick(d);
     if (location.hash !== "#" + v) history.pushState(null, "", "#" + v);
     viewAs(v);
@@ -168,22 +163,79 @@ export default function Journal({ user }: { user: User }) {
       lock.current = false;
     }
   }
-  if (!data)
-    return offline ? (
-      <div className="loading">
+  const today = day(now);
+  const header = (
+    <header className="journalHeader">
+      <div className="wrap bar">
         <Brand />
-        <p>Couldn’t load your journal.</p>
-        <button className="btn" onClick={refresh}>
-          Try again
-        </button>
-        <button onClick={leave}>Sign out</button>
+        <nav aria-label="Journal">
+          {tabs.map(([key, name, Icon]) => (
+            <a
+              key={key}
+              href={"#" + key}
+              onClick={() => {
+                pick(today);
+                if (view === key) window.scrollTo(0, 0);
+              }}
+              aria-current={view === key ? "page" : undefined}
+            >
+              <Icon />
+              {name}
+            </a>
+          ))}
+        </nav>
+        <div className="account">
+          <InstallAndroid />
+          <button
+            aria-label="Refresh journal"
+            title="Refresh journal"
+            onClick={refresh}
+            disabled={syncing || busy}
+          >
+            <RefreshCw className={syncing ? "spin" : ""} />
+          </button>
+          <button
+            aria-label="Notifications"
+            title="Notifications"
+            disabled={!data}
+            className={data?.alerts.some((a) => !a.is_read) ? "unread" : ""}
+            onClick={() => open("alerts")}
+          >
+            <Bell />
+          </button>
+        </div>
       </div>
-    ) : (
-      <Loading />
+    </header>
+  );
+  const profile = view === "profile" && (
+    <Profile data={data} user={user} open={open} leave={leave} />
+  );
+  if (!data)
+    return (
+      <>
+        {header}
+        <main className="wrap">
+          {profile}
+          <div className="journalStatus" role="status">
+            {offline ? (
+              <>
+                <p>Couldn’t load your journal.</p>
+                <button className="btn" onClick={refresh} disabled={syncing}>
+                  {syncing ? "Reconnecting…" : "Try again"}
+                </button>
+                {!profile && <button onClick={leave}>Sign out</button>}
+              </>
+            ) : (
+              <>
+                <LoaderCircle className="spin" /> Loading your journal…
+              </>
+            )}
+          </div>
+        </main>
+      </>
     );
   const props = { data, now, open, go, save };
-  const today = day(now),
-    target = goals(data),
+  const target = goals(data),
     items = meals(data, date),
     sum = totals(items);
   const first = data.name.trim().split(" ")[0];
@@ -203,6 +255,8 @@ export default function Journal({ user }: { user: User }) {
       w.workout_date <= today &&
       w.workout_day !== "Rest",
   );
+  const moveDay = (amount: number) =>
+    pick(day(shift(new Date(date + "T12:00"), amount)));
   const actions = (
     <button
       className="btn lime"
@@ -214,49 +268,9 @@ export default function Journal({ user }: { user: User }) {
   );
   return (
     <>
-      <header>
-        <div className="wrap bar">
-          <Brand />
-          <nav>
-            {nav.map(([key, name, Icon]) => (
-              <a
-                key={key}
-                href={"#" + key}
-                onClick={() => pick(today)}
-                aria-current={view === key ? "page" : undefined}
-              >
-                <Icon />
-                {name}
-              </a>
-            ))}
-          </nav>
-          <div className="account">
-            <button
-              aria-label="Refresh journal"
-              onClick={refresh}
-              disabled={syncing}
-            >
-              <RefreshCw className={syncing ? "spin" : ""} />
-            </button>
-            <button
-              aria-label="Notifications"
-              className={data.alerts.some((a) => !a.is_read) ? "unread" : ""}
-              onClick={() => open("alerts")}
-            >
-              <Bell />
-            </button>
-            <button
-              className="circle"
-              aria-label="Profile"
-              onClick={() => open("profile")}
-            >
-              {(first || user.email || "F")[0].toUpperCase()}
-            </button>
-          </div>
-        </div>
-      </header>
+      {header}
       <main className={coach ? "wrap coachPage" : "wrap"}>
-        {!coach && (
+        {!coach && !profile && (
           <div className="between intro">
             <div>
               <div className="eyebrow">
@@ -300,18 +314,33 @@ export default function Journal({ user }: { user: User }) {
           save={(action) => save(action, true)}
           open={open}
         />
-        {coach ? null : home ? (
+        {profile}
+        {coach || profile ? null : home ? (
           <Home {...props} />
         ) : (
           <>
             {(train || food) && (
               <div className="dates">
+                <button
+                  className="circle"
+                  aria-label="Previous day"
+                  onClick={() => moveDay(-1)}
+                >
+                  <ChevronLeft />
+                </button>
                 <input
                   aria-label="Log date"
                   type="date"
                   value={date}
                   onChange={(e) => pick(e.target.value || today)}
                 />
+                <button
+                  className="circle"
+                  aria-label="Next day"
+                  onClick={() => moveDay(1)}
+                >
+                  <ChevronRight />
+                </button>
                 <button className="text" onClick={() => pick(today)}>
                   Today
                 </button>
@@ -320,7 +349,7 @@ export default function Journal({ user }: { user: User }) {
             {train ? (
               <div className="dashboard">
                 <div className="stack training">
-                  <Week {...props} />
+                  <Week {...props} selected={date} />
                   <Banner {...props} />
                 </div>
                 <div className="stack training">
@@ -451,7 +480,7 @@ export default function Journal({ user }: { user: User }) {
                   </p>
                 </section>
                 <WeightChart {...props} />
-                <WorkoutList items={monthly} />
+                <WorkoutList items={monthly} monthly />
                 <Activity {...props} />
               </div>
             )}
@@ -470,7 +499,7 @@ export default function Journal({ user }: { user: User }) {
             <WorkoutForm save={save} date={train ? date : today} />
           ) : modal === "activity" ? (
             <Activity {...props} all />
-          ) : modal === "alerts" ? (
+          ) : (
             <>
               <h2>Notifications</h2>
               {data.alerts.length === 0 && <p>You’re all caught up.</p>}
@@ -488,19 +517,6 @@ export default function Journal({ user }: { user: User }) {
                   </span>
                 </div>
               ))}
-            </>
-          ) : (
-            <>
-              <h2>{data.name || "My account"}</h2>
-              <p>{user.email}</p>
-              <button className="btn" onClick={() => open("goals")}>
-                Edit goals
-              </button>
-              <AppDownload />
-              <button className="text" onClick={leave}>
-                <LogOut />
-                Sign out
-              </button>
             </>
           )}
         </Dialog>

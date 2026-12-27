@@ -11,7 +11,13 @@ import {
 import { auth } from "@/lib/client";
 
 export type AuthMode = "login" | "register" | "forgot";
-export function AuthForm({ initial }: { initial: AuthMode }) {
+export function AuthForm({
+  initial,
+  profile,
+}: {
+  initial: AuthMode;
+  profile: boolean;
+}) {
   const [mode, setMode] = useState(initial);
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -81,7 +87,9 @@ export function AuthForm({ initial }: { initial: AuthMode }) {
           ? "Enter your account email for a reset link."
           : register
             ? "Create one FitFlow account for your phone and the web."
-            : "Sign in with your FitFlow app account to open your journal."}
+            : profile
+              ? "Sign in to view your profile and edit your goals."
+              : "Sign in with your FitFlow app account to open your journal."}
       </p>
       <form
         onSubmit={(e) => {

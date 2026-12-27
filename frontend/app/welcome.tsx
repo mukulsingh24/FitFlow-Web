@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity,
   ArrowRight,
@@ -15,7 +15,8 @@ import {
   X,
 } from "lucide-react";
 import { AuthForm, type AuthMode } from "./auth";
-import { AppDownload, Brand, Dialog } from "./shared";
+import { AppDownload, Brand, Dialog, InstallAndroid } from "./shared";
+import { journalView } from "./navigation";
 import "./welcome.css";
 
 const features = [
@@ -68,21 +69,38 @@ const questions = [
   ],
 ];
 
-export function Welcome({ initialMode }: { initialMode: AuthMode | null }) {
-  const [mode, setMode] = useState(initialMode);
+export function Welcome() {
+  const [mode, setMode] = useState<AuthMode | null>(null);
+  const [profile, setProfile] = useState(false);
   const [selected, select] = useState<(typeof features)[number] | null>(null);
   const [menu, toggle] = useState(false);
 
+  useEffect(() => {
+    function followLink() {
+      const requested = new URLSearchParams(location.search).get("open");
+      const tab = journalView(requested || location.hash.slice(1));
+      setProfile(tab === "profile");
+      select(null);
+      toggle(false);
+      if (requested === "forgot" || requested === "register")
+        setMode(requested);
+      else setMode(requested || (tab && tab !== "home") ? "login" : null);
+    }
+    const timer = setTimeout(followLink, 0);
+    window.addEventListener("hashchange", followLink);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", followLink);
+    };
+  }, []);
+
   function open(m: AuthMode | null) {
     select(null);
+    setProfile(false);
     setMode(m);
     toggle(false);
-    if (!m && (location.search || location.hash === "#coach"))
-      history.replaceState(
-        null,
-        "",
-        location.hash === "#coach" ? "/" : "/" + location.hash,
-      );
+    if (!m && (location.search || journalView(location.hash.slice(1))))
+      history.replaceState(null, "", "/");
   }
 
   return (
@@ -101,6 +119,7 @@ export function Welcome({ initialMode }: { initialMode: AuthMode | null }) {
             <a href="#flow-coach">Flow coach</a>
             <a href="#how-it-works">How it works</a>
             <a href="#faq">FAQ</a>
+            <a href="#profile">Profile</a>
           </div>
           <div className="account">
             <button className="btn" onClick={() => open("login")}>
@@ -145,7 +164,7 @@ export function Welcome({ initialMode }: { initialMode: AuthMode | null }) {
               <button className="btn lime" onClick={() => open("register")}>
                 Get started <ArrowRight />
               </button>
-              <AppDownload compact />
+              <InstallAndroid />
             </div>
           </div>
         </section>
@@ -252,7 +271,7 @@ export function Welcome({ initialMode }: { initialMode: AuthMode | null }) {
 
       {mode && (
         <Dialog close={() => open(null)}>
-          <AuthForm initial={mode} />
+          <AuthForm initial={mode} profile={profile} />
         </Dialog>
       )}
       {selected && (
