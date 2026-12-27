@@ -2,6 +2,7 @@
 const routes: Record<string, RegExp> = {
   GET: /^(me|workouts|water\/history|weight\/history|health\/calories|notifications)$/,
   POST: /^(water|weight|workouts|v2\/sync)$/,
+  DELETE: /^(water|weight|workouts)\/[1-9]\d*$/,
   PATCH: /^notifications\/(read-all|\d+\/read)$/,
 };
 async function forward(req: Request) {
@@ -32,4 +33,4 @@ async function forward(req: Request) {
     return new Response(null, { status: 502 });
   }
 }
-export { forward as GET, forward as POST, forward as PATCH };
+export { forward as GET, forward as POST, forward as PATCH, forward as DELETE };

@@ -20,11 +20,8 @@ export function AuthForm({ initial }: { initial: AuthMode }) {
   if (!process.env.NEXT_PUBLIC_FITFLOW_KEY?.trim())
     return (
       <>
-        <h2>Demo mode</h2>
-        <p>
-          Sign-in is unavailable in this build. You can still try the sample
-          journal.
-        </p>
+        <h2>Sign-in unavailable</h2>
+        <p>This installation is missing its Firebase configuration.</p>
       </>
     );
   const register = mode === "register",
@@ -82,7 +79,9 @@ export function AuthForm({ initial }: { initial: AuthMode }) {
       <p>
         {forgot
           ? "Enter your account email for a reset link."
-          : "Use your FitFlow app account to sync your journal. Demo entries stay in this preview."}
+          : register
+            ? "Create one FitFlow account for your phone and the web."
+            : "Sign in with your FitFlow app account to open your journal."}
       </p>
       <form
         onSubmit={(e) => {

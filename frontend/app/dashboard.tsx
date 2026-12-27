@@ -28,11 +28,8 @@ import {
   type Data,
   type Workout,
 } from "@/lib/fitness";
-export type View = "home" | "train" | "meals" | "progress";
+export type View = "home" | "train" | "meals" | "progress" | "coach";
 export type Modal =
-  | "login"
-  | "register"
-  | "forgot"
   | "food"
   | "water"
   | "weight"
@@ -40,8 +37,7 @@ export type Modal =
   | "profile"
   | "goals"
   | "activity"
-  | "alerts"
-  | "demo";
+  | "alerts";
 export type Context = {
   data: Data;
   now: Date;
@@ -79,6 +75,9 @@ export function Rings({ levels }: { levels: number[] }) {
   );
 }
 function Daily({ data, now, open, go }: Context) {
+  const hasGoals = data.entries.some(
+    (entry) => entry.payload?.kind === "goals",
+  );
   const target = goals(data),
     today = day(now),
     sum = totals(meals(data, today));
@@ -103,6 +102,14 @@ function Daily({ data, now, open, go }: Context) {
           <SlidersHorizontal />
         </button>
       </div>
+      {!hasGoals && (
+        <button className="targetHint" onClick={() => open("goals")}>
+          {data.target > 0
+            ? "Using your calorie target and starter goals."
+            : "Using starter goals."}{" "}
+          <span>Personalize goals</span>
+        </button>
+      )}
       <div className="dials">
         <Rings levels={metrics.map(([, v, t]) => v / t)} />
         <div className="legend">

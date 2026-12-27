@@ -2,8 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Check, Droplet, Plus, Search, Trash2 } from "lucide-react";
 import { day, goals, nutrients, type Data, type Meal } from "@/lib/fitness";
 import type { Action } from "@/lib/client";
-import foods from "@/lib/foods.json";
-import aliases from "@/lib/aliases.json";
+import { catalog } from "@/lib/catalog";
 import library from "@/lib/library.json";
 type Save = (action: Action) => void;
 type Props = { save: Save; data: Data; now: Date };
@@ -140,24 +139,6 @@ export function HealthForm({
     </form>
   );
 }
-const catalog = foods.map(
-  ([name, unit, source, kcal, protein, carbs, fat]) => ({
-    name: String(name),
-    unit: String(unit),
-    source: String(source),
-    kcal: +kcal,
-    protein: +protein,
-    carbs: +carbs,
-    fat: +fat,
-    search: [
-      name,
-      source,
-      ...((aliases as Record<string, string[]>)[name] ?? []),
-    ]
-      .join(" ")
-      .toLowerCase(),
-  }),
-);
 export function MealForm({
   save,
   date,

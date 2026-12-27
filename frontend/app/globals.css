@@ -133,7 +133,6 @@ nav a,
 .between,
 .inline,
 .dates,
-.demo,
 .eyebrow,
 .readings span,
 .text,
@@ -218,19 +217,9 @@ nav a[aria-current] {
   color: var(--green);
   gap: 8px;
 }
-.eyebrow svg,
-.demo svg {
+.eyebrow svg {
   width: 16px;
   height: 16px;
-}
-.demo {
-  color: var(--green);
-  gap: 7px;
-  border-radius: 40px;
-  background: var(--haze);
-  padding: 10px 16px;
-  font-size: 13px;
-  flex: none;
 }
 main.wrap {
   padding-bottom: 54px;
@@ -333,6 +322,18 @@ main.wrap {
 }
 .daily .circle {
   background: #ffffff13;
+}
+.daily .targetHint {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  color: #cad7d3;
+  text-align: left;
+  margin: 5px 0 20px;
+}
+.targetHint span {
+  color: var(--lime);
+  font-weight: 750;
 }
 .dials {
   display: flex;
@@ -710,12 +711,6 @@ input[type="checkbox"] {
 .center {
   margin: auto;
 }
-.hint {
-  display: block;
-  text-align: center;
-  margin-top: 16px;
-  font-size: 12px;
-}
 .choices {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -779,8 +774,7 @@ input[type="checkbox"] {
     background: #ffffff24;
   }
   .btn:hover,
-  .text:hover,
-  .demo:hover {
+  .text:hover {
     opacity: 0.84;
   }
   .banner:hover .photo {
@@ -938,11 +932,6 @@ input[type="checkbox"] {
   .eyebrow svg {
     display: none;
   }
-  .demo {
-    font-size: 11px;
-    gap: 4px;
-    padding: 8px 10px;
-  }
   .intro .text {
     display: none;
   }
@@ -1028,10 +1017,6 @@ input[type="checkbox"] {
   }
 }
 @media (max-width: 380px) {
-  .account > .text,
-  .demo svg {
-    display: none;
-  }
   .intro h1 {
     font-size: 23px;
   }

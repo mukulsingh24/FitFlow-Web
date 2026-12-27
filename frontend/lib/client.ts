@@ -58,54 +58,60 @@ export async function load(user: User): Promise<Data> {
     alerts,
   };
 }
+type RowUpdate = { key: string; payload: Payload; previous?: number };
 export type Action =
   | { type: "journal"; key?: string; payload: Payload; previous?: number }
+  | { type: "batch"; rows: RowUpdate[] }
+  | { type: "undo"; resource: "workouts" | "weight" | "water"; id: number }
   | { type: "water" | "weight"; value: number }
   | { type: "workout"; input: WorkoutInput }
   | { type: "read" };
 export async function change(
-  user: User | null,
+  user: User,
   d: Data,
   action: Action,
 ): Promise<Data> {
   const now = new Date();
   switch (action.type) {
-    case "journal": {
-      const key = action.key ?? crypto.randomUUID();
-      const last = d.entries.find((e) => e.key === key)?.revision;
-      if (action.previous !== undefined && action.previous !== (last ?? 0))
-        throw Error(
-          "Changed on another device. Reopen this form to use the new values.",
-        );
-      const row = {
-        key,
-        payload: action.payload,
-        revision: revision(now.valueOf(), last),
-      };
-      const entries = user
-        ? await request<Change[]>(user, "v2/sync", [row])
-        : [...d.entries.filter((e) => e.key !== key), row];
-      if (entries.find((e) => e.key === key)?.revision !== row.revision)
+    case "journal":
+    case "batch": {
+      const updates =
+        action.type === "batch"
+          ? action.rows
+          : [{ ...action, key: action.key ?? crypto.randomUUID() }];
+      const rows = updates.map(({ key, previous, payload }) => {
+        const last = d.entries.find((e) => e.key === key)?.revision;
+        if (previous !== undefined && previous !== (last ?? 0))
+          throw Error("This entry changed. Refresh to see the latest values.");
+        return { key, payload, revision: revision(now.valueOf(), last) };
+      });
+      const entries = await request<Change[]>(user, "v2/sync", rows);
+      if (
+        rows.some(
+          (row) =>
+            entries.find((e) => e.key === row.key)?.revision !== row.revision,
+        )
+      )
         throw Error("A newer entry exists. Refresh and try again.");
       return { ...d, entries };
     }
+    case "undo": {
+      const { resource, id } = action;
+      await request(user, resource + "/" + id, undefined, "DELETE");
+      const list = resource === "weight" ? "weights" : resource;
+      return { ...d, [list]: d[list].filter((entry) => entry.id !== id) };
+    }
     case "water": {
       const amount_ml = action.value;
-      const entry = user
-        ? await request<Water>(user, "water", { amount_ml })
-        : { amount_ml, created_at: now.toISOString(), id: now.valueOf() };
+      const entry = await request<Water>(user, "water", { amount_ml });
       return { ...d, water: [entry, ...d.water] };
     }
     case "weight": {
       const weight = action.value;
-      const entry = user
-        ? await request<Weight>(user, "weight", { weight })
-        : { weight, created_at: now.toISOString(), id: now.valueOf() };
+      const entry = await request<Weight>(user, "weight", { weight });
       return { ...d, weights: [entry, ...d.weights] };
     }
     case "workout": {
-      if (!user)
-        return { ...d, workouts: [session(action.input, now), ...d.workouts] };
       const { workout_id } = await request<{ workout_id: number }>(
         user,
         "workouts",
@@ -120,8 +126,7 @@ export async function change(
       };
     }
     case "read":
-      if (user)
-        await request(user, "notifications/read-all", undefined, "PATCH");
+      await request(user, "notifications/read-all", undefined, "PATCH");
       return { ...d, alerts: d.alerts.map((a) => ({ ...a, is_read: true })) };
   }
 }

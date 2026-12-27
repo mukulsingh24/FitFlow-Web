@@ -1,0 +1,414 @@
+.askCoach svg {
+  color: var(--lime);
+}
+.coachLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 315px;
+  gap: 22px;
+  padding: 32px 0 0;
+  align-items: start;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: clamp(570px, calc(100dvh - 148px), 860px);
+  background: white;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.chatHead {
+  padding: 19px 26px;
+  border-bottom: 1px solid var(--line);
+}
+.coachBrand,
+.coachBrand span,
+.receipt .between span,
+.prompts,
+.chatChoices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.coachBrand span {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  background: var(--ink);
+  color: var(--lime);
+}
+.coachBrand svg {
+  width: 24px;
+  height: 24px;
+}
+.coachBrand h1 {
+  font-size: 24px;
+  margin: 0;
+}
+.thread {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 25px 28px;
+  scrollbar-width: thin;
+}
+.chatStart {
+  margin: clamp(0px, calc(9vh - 64px), 48px) auto 0;
+  max-width: 590px;
+}
+.chatStart h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+  letter-spacing: -0.055em;
+}
+.chatStart p {
+  max-width: 515px;
+  margin-top: 10px;
+}
+.coachExamples {
+  margin: 24px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.coachExamples button {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 17px 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  letter-spacing: -0.015em;
+}
+.coachExamples button > svg {
+  position: absolute;
+  top: 19px;
+  right: 18px;
+  color: var(--muted);
+  width: 18px;
+}
+.coachExamples button:hover,
+.prompts button:hover {
+  background: var(--haze);
+}
+.chatLine {
+  display: flex;
+  margin: 0 0 14px;
+}
+.mine {
+  justify-content: flex-end;
+}
+.bubble,
+.receipt {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: 88%;
+  border-radius: 18px 18px 18px 4px;
+  padding: 14px 18px;
+  font-weight: 550;
+  line-height: 1.6;
+  background: var(--paper);
+}
+.mine .bubble {
+  background: var(--ink);
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+.receipt {
+  background: #eff7eb;
+  width: min(440px, 88%);
+  border: 1px solid #dfedd8;
+}
+.receipt .between span {
+  gap: 6px;
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 750;
+}
+.receipt .between span svg {
+  width: 16px;
+}
+.receipt .text {
+  font-size: 13px;
+}
+.bubble strong,
+.receipt strong {
+  display: block;
+  margin: 7px 0 3px;
+  font-weight: 800;
+}
+.bubble small,
+.receipt small {
+  display: block;
+}
+.chatChoices {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.chatChoices .btn {
+  padding: 5px 16px;
+  min-height: 36px;
+  height: auto;
+  font-size: 13px;
+}
+.manual {
+  margin-top: 10px;
+}
+.compose {
+  padding: 12px 25px 17px;
+}
+.prompts {
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 3px 2px 12px;
+}
+.prompts button {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+}
+.compose form {
+  display: flex;
+  gap: 6px;
+  padding: 7px 8px 7px 12px;
+  background: var(--paper);
+  border-radius: 29px;
+  align-items: center;
+  border: 1px solid var(--line);
+}
+.compose form:focus-within {
+  border-color: var(--green);
+}
+.compose form input:not([type="checkbox"]) {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  height: 40px;
+  padding: 0 8px;
+  font-weight: 550;
+}
+.compose .circle {
+  background: var(--lime);
+  height: 42px;
+  width: 42px;
+}
+.compose .circle:disabled {
+  cursor: default;
+}
+.compose > small {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 11px;
+}
+.coachSide .rings {
+  width: 155px;
+  margin: 24px auto;
+}
+.coachSide .daily {
+  padding: 25px;
+}
+.coachSide .between {
+  padding: 11px 0;
+  border-top: 1px solid #ffffff20;
+}
+.coachSide .between span {
+  font-size: 14px;
+  font-weight: 550;
+  color: #e2eae8;
+}
+.coachSide .between span::before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  background: var(--lime);
+}
+.coachSide .between:nth-child(4) span::before {
+  background: var(--peach);
+}
+.coachSide .between:nth-child(5) span::before {
+  background: var(--sky);
+}
+.coachSide .between:last-child span::before {
+  background: #d8d1fd;
+}
+.coachTip {
+  background: var(--haze);
+  padding: 22px;
+  border-radius: 22px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.coachTip p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+@media (min-width: 851px) and (max-width: 1030px) {
+  .bar nav a {
+    gap: 6px;
+    padding: 10px 11px;
+    font-size: 14px;
+  }
+  .bar nav a svg {
+    width: 17px;
+  }
+  .coachLayout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 14px;
+  }
+  .coachExamples button {
+    padding: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .coachSide {
+    display: none;
+  }
+  .bar nav a {
+    min-width: 0;
+    width: 20%;
+  }
+  .bar nav a svg {
+    padding: 6px 16px;
+  }
+  .coachLayout {
+    display: block;
+    padding: 0;
+  }
+  main.coachPage.wrap {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .chat {
+    height: calc(100dvh - 154px - env(safe-area-inset-bottom));
+    min-height: 360px;
+    border-radius: 22px;
+  }
+  .chatHead {
+    padding: 14px 18px;
+  }
+  .coachBrand span {
+    height: 37px;
+    width: 37px;
+    border-radius: 12px;
+  }
+  .coachBrand h1 {
+    font-size: 21px;
+  }
+  .coachBrand svg {
+    width: 21px;
+    height: 21px;
+  }
+  .thread {
+    padding: 20px 15px;
+  }
+  .compose {
+    padding: 4px 14px 14px;
+  }
+  .chatStart {
+    margin: 0;
+  }
+}
+@media (max-width: 540px) {
+  .intro .askCoach {
+    font-size: 13px;
+    height: 38px;
+    padding: 0 12px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .askCoach svg {
+    width: 16px;
+  }
+  .intro:has(.askCoach) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .coachExamples {
+    gap: 8px;
+    grid-template-columns: 1fr;
+    margin-top: 17px;
+  }
+  .coachExamples button {
+    flex-direction: row;
+    align-items: center;
+    font-size: 13px;
+    gap: 10px;
+    padding: 9px 28px 9px 11px;
+    border-radius: 15px;
+  }
+  .coachExamples .circle {
+    height: 32px;
+    width: 32px;
+  }
+  .coachExamples .circle svg {
+    width: 17px;
+  }
+  .coachExamples button > svg {
+    width: 15px;
+    top: calc(50% - 10px);
+    right: 10px;
+  }
+  .chatHead {
+    padding: 12px 15px;
+  }
+  .chatHead .text {
+    font-size: 12px;
+  }
+  .chatStart h2 {
+    font-size: 23px;
+  }
+  .chatStart p {
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  .prompts button {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .compose > small {
+    font-size: 10px;
+    margin: 7px 0 0;
+  }
+  .bubble,
+  .receipt {
+    font-size: 14px;
+    padding: 12px 14px;
+    max-width: 94%;
+  }
+  .compose form {
+    padding: 4px 6px;
+  }
+  .compose .circle {
+    width: 38px;
+    height: 38px;
+  }
+  .prompts {
+    gap: 5px;
+    padding-bottom: 8px;
+  }
+}
+@media (max-height: 600px) and (max-width: 850px) {
+  .coachPage .chat {
+    min-height: 280px;
+  }
+  body:has(.coachPage input:focus) .bar {
+    display: none;
+  }
+  body:has(.coachPage input:focus) .chat {
+    height: 100dvh;
+  }
+}
