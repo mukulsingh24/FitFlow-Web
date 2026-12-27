@@ -2,7 +2,6 @@ import Image from "next/image";
 import { useState } from "react";
 import {
   Activity,
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
@@ -16,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { AuthForm, type AuthMode } from "./auth";
-import { Brand, Dialog } from "./shared";
+import { AppDownload, Brand, Dialog } from "./shared";
 import "./welcome.css";
 
 const features = [
@@ -146,9 +145,7 @@ export function Welcome({ initialMode }: { initialMode: AuthMode | null }) {
               <button className="btn lime" onClick={() => open("register")}>
                 Get started <ArrowRight />
               </button>
-              <a href="#features">
-                Explore features <ArrowDown />
-              </a>
+              <AppDownload compact />
             </div>
           </div>
         </section>
@@ -213,13 +210,20 @@ export function Welcome({ initialMode }: { initialMode: AuthMode | null }) {
             <div className="eyebrow">How it works</div>
             <h2>One account, two screens.</h2>
             <p>
-              Log a workout on your phone at the gym. Open FitFlow on your
-              laptop to review your sets or plan dinner. Sign in with the same
-              account on both devices to keep your entries together.
+              Log a workout on your phone and review your sets on the web. Sign
+              in with the same account on both devices to keep your entries
+              together.
             </p>
-            <button className="text" onClick={() => open("login")}>
-              Open my journal <ArrowRight />
-            </button>
+            <div className="syncActions">
+              <AppDownload />
+              <button className="text" onClick={() => open("login")}>
+                Open my journal <ArrowRight />
+              </button>
+            </div>
+            <small>
+              In Google Drive, select <strong>fitflow.apk</strong> and choose
+              Download.
+            </small>
           </div>
         </section>
         <section id="faq">

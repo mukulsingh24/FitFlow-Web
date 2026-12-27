@@ -1,5 +1,23 @@
 import { useRef, useEffect } from "react";
-import { LoaderCircle, X } from "lucide-react";
+import { Download, LoaderCircle, X } from "lucide-react";
+
+export function AppDownload({ compact = false }: { compact?: boolean }) {
+  const label = compact ? "Get Android app" : "Download for Android";
+  return (
+    <a
+      className={compact ? "appDownload" : "appDownload text"}
+      href="https://drive.google.com/drive/folders/19Jai9PS5a2k2IpXUQW5QJllu_g9x4fK3"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label + " from Google Drive (opens in a new tab)"}
+      title="Download fitflow.apk from Google Drive"
+    >
+      <Download aria-hidden="true" />
+      {label}
+    </a>
+  );
+}
+
 export function Brand() {
   return (
     <a className="brand" href="#home">

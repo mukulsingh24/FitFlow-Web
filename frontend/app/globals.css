@@ -312,6 +312,13 @@ main.wrap {
   height: 17px;
   width: 17px;
 }
+.appDownload {
+  font-weight: 750;
+}
+.appDownload:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .daily {
   background: var(--ink);
   color: white;

@@ -25,7 +25,7 @@ import {
   summary,
   type Data,
 } from "@/lib/fitness";
-import { Brand, Dialog, Loading } from "./shared";
+import { AppDownload, Brand, Dialog, Loading } from "./shared";
 import { Coach } from "./coach";
 import { HealthForm, MealForm, Targets, WorkoutForm } from "./forms";
 import {
@@ -496,6 +496,7 @@ export default function Journal({ user }: { user: User }) {
               <button className="btn" onClick={() => open("goals")}>
                 Edit goals
               </button>
+              <AppDownload />
               <button className="text" onClick={leave}>
                 <LogOut />
                 Sign out

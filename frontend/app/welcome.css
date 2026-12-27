@@ -248,6 +248,18 @@
   font-size: 16px;
   gap: 10px;
 }
+.syncActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.syncCopy small {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #3c574e;
+}
 .syncArt {
   position: relative;
   width: 300px;
