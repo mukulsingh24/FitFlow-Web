@@ -1,5 +1,6 @@
 import type { Action } from "./client";
 import { catalog } from "./catalog.ts";
+import { cardioLabel } from "./training.ts";
 import library from "./library.json" with { type: "json" };
 import {
   day,
@@ -30,7 +31,7 @@ export type Reply = {
   draft?: Draft;
   follow?: string;
   suggestions?: string[];
-  form?: "food" | "workout" | "weight" | "water";
+  form?: "food" | "workout" | "cardio" | "weight" | "water";
 };
 
 const numberWords: Record<string, string> = {
@@ -107,13 +108,15 @@ function report(q: string, data: Data, now: Date): Reply {
     " g protein today.";
   const water = ml + " / 3000 ml of water today.";
   const sets = training.reduce((s, w) => s + summary(w).sets, 0);
+  const minutes = training.reduce((s, w) => s + (w.cardio?.minutes ?? 0), 0);
   const train = training.length
     ? training.length +
       " workout" +
       (training.length === 1 ? "" : "s") +
-      " today, " +
-      sets +
-      " sets."
+      " today" +
+      (sets ? ", " + sets + " sets" : "") +
+      (minutes ? ", " + minutes + " min of cardio" : "") +
+      "."
     : "No workouts logged today.";
   if (/\b(weight|weigh|weighed)\b/.test(q)) {
     const latest = data.weights[0];
@@ -131,12 +134,14 @@ function report(q: string, data: Data, now: Date): Reply {
     return {
       text: water + " " + Math.max(0, 3000 - ml) + " ml left to your goal.",
     };
-  if (/\b(gym|workouts?|training|exercises?|sets?|reps?)\b/.test(q))
+  if (/\b(gym|workouts?|training|exercises?|sets?|reps?|cardio)\b/.test(q))
     return {
       text: [
         train,
         ...training.flatMap((w) =>
-          w.exercises.map((e) => e.name + " · " + e.sets.length + " sets"),
+          w.cardio
+            ? [w.cardio.activity + " · " + cardioLabel(w.cardio)]
+            : w.exercises.map((e) => e.name + " · " + e.sets.length + " sets"),
         ),
       ].join("\n"),
     };
@@ -710,6 +715,20 @@ export function interpret(
     .filter(Boolean);
   if (parts.length > 8)
     return { text: "Please send up to eight foods or exercises at a time." };
+  if (/\b(warm ?ups?)\b/.test(q))
+    return {
+      text: "Open the workout log to mark warm-ups and enter each set’s weight and reps.",
+      form: "workout",
+    };
+  if (
+    /\b(cardio|running|ran|walking(?! lunges?)|walked|cycling|cycled|swimming|swam|treadmill|elliptical)\b/.test(
+      q,
+    )
+  )
+    return {
+      text: "Open the cardio log to choose your activity, time and distance.",
+      form: "cardio",
+    };
   const workout = parts.length ? training(parts, date, when) : null;
   let result: Reply;
   if (workout) result = workout;

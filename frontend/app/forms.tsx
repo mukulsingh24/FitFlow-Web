@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { Check, Droplet, Plus, Search, Trash2 } from "lucide-react";
+import { Check, Droplet, Plus, Search } from "lucide-react";
 import { day, goals, nutrients, type Data, type Meal } from "@/lib/fitness";
 import type { Action } from "@/lib/client";
 import { catalog } from "@/lib/catalog";
-import library from "@/lib/library.json";
 type Save = (action: Action) => void;
 type Props = { save: Save; data: Data; now: Date };
 function fields(e: FormEvent<HTMLFormElement>) {
@@ -308,116 +307,6 @@ export function MealForm({
       <button className="btn">
         <Check />
         Save food
-      </button>
-    </form>
-  );
-}
-const plans: Record<string, string[]> = library;
-export function WorkoutForm({ save, date }: { save: Save; date: string }) {
-  const [focus, set] = useState("Push");
-  const [ids, update] = useState([0]);
-  const options = Array.from(
-    new Set([...(plans[focus] ?? []), ...Object.values(plans).flat()]),
-  );
-  return (
-    <form
-      onSubmit={(e) => {
-        const f = fields(e);
-        save({
-          type: "workout",
-          input: {
-            workout_day: focus,
-            split: ["Push", "Pull", "Legs"].includes(focus)
-              ? "Push Pull Legs"
-              : "Body Part Split",
-            workout_date: String(f.get("date")),
-            exercises: ids.map((id) => ({
-              name: String(f.get("exercise" + id)).trim(),
-              sets: Number(f.get("sets" + id)),
-              reps: Number(f.get("reps" + id)),
-              working_weight: Number(f.get("weight" + id)),
-            })),
-          },
-        });
-      }}
-    >
-      <h2>Log workout</h2>
-      <div className="pair">
-        <label>
-          Training focus
-          <select value={focus} onChange={(e) => set(e.target.value)}>
-            {Object.keys(plans)
-              .filter((x) => x !== "Rest")
-              .map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            <option>Full body</option>
-          </select>
-        </label>
-        <label>
-          Workout date
-          <input name="date" type="date" defaultValue={date} required />
-        </label>
-      </div>
-      <datalist id="exercises">
-        {options.map((o) => (
-          <option value={o} key={o} />
-        ))}
-      </datalist>
-      {ids.map((id, i) => (
-        <div className="exercise" key={id}>
-          <div className="between">
-            <strong>Exercise {i + 1}</strong>
-            {ids.length > 1 && (
-              <button
-                aria-label="Remove exercise"
-                type="button"
-                onClick={() => update(ids.filter((k) => k !== id))}
-              >
-                <Trash2 />
-              </button>
-            )}
-          </div>
-          <input
-            aria-label={"Exercise " + (i + 1)}
-            required
-            pattern=".*\S.*"
-            maxLength={100}
-            name={"exercise" + id}
-            list="exercises"
-            placeholder={options[i] ?? "Exercise name"}
-          />
-          <div className="trio">
-            {["sets", "reps", "weight"].map((k, j) => (
-              <label key={k}>
-                {["Sets", "Reps", "Load (kg)"][j]}
-                <input
-                  type="number"
-                  name={k + id}
-                  required
-                  defaultValue={[3, 10, 0][j]}
-                  step={j === 2 ? 0.01 : 1}
-                  min={j === 2 ? 0 : 1}
-                  max={[20, 100, 500][j]}
-                />
-              </label>
-            ))}
-          </div>
-        </div>
-      ))}
-      {ids.length < 100 && (
-        <button
-          type="button"
-          className="text"
-          onClick={() => update([...ids, Math.max(...ids) + 1])}
-        >
-          <Plus />
-          Add exercise
-        </button>
-      )}
-      <button className="btn">
-        <Check />
-        Save workout
       </button>
     </form>
   );

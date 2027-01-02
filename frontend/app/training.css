@@ -1,0 +1,620 @@
+/* Training day */
+.trainIntro h1,
+.progressPage h1 {
+  margin: 0;
+}
+.trainIntro .dates {
+  margin: 0;
+}
+.trainIntro .dates .text {
+  display: flex;
+}
+.trainPage {
+  grid-template-columns: minmax(0, 1.25fr) minmax(365px, 1fr);
+}
+.trainPage .training {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sessionCard h2,
+.sessionHistory h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sessionCard h2 svg,
+.sessionHistory h2 svg {
+  color: var(--green);
+  width: 23px;
+  height: 23px;
+}
+.sessionCard .btn {
+  height: 42px;
+  font-size: 14px;
+  padding: 0 17px;
+  gap: 6px;
+}
+.sessionCard .btn svg {
+  width: 17px;
+}
+.sessionCard p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.sessionCard .between {
+  margin-bottom: 8px;
+}
+.sessionCard summary {
+  list-style: none;
+  font-size: 17px;
+}
+.sessionCard summary::-webkit-details-marker {
+  display: none;
+}
+.sessionCard summary:hover {
+  color: var(--green);
+}
+.sessionCard summary > svg {
+  transition: transform 0.2s;
+}
+.loggedExercise {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.loggedExercise > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.loggedExercise.repeated {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.loggedExercise.repeated > div {
+  margin: 0;
+}
+.loggedExercise span {
+  padding: 5px 9px;
+  background: #eff5ef;
+  border-radius: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.loggedExercise .warm,
+.setGrid.warm select {
+  background: #fff0da;
+  color: #844611;
+}
+.sessionHistory h2 {
+  margin-bottom: 12px;
+}
+.sessionHistory .row span {
+  text-align: right;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sessionHistory .row[aria-pressed="true"] {
+  color: var(--green);
+}
+.sessionHistory .row[aria-pressed="true"] time::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 6px;
+}
+
+/* Monthly personal records */
+.monthNav,
+.monthPicker,
+.monthPicker strong,
+.recordHeader,
+.recordLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.monthPicker {
+  background: white;
+  border-radius: 40px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  gap: 4px;
+}
+.monthPicker button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.monthPicker button:hover:enabled {
+  background: var(--haze);
+}
+.monthPicker button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.monthPicker strong {
+  min-width: 157px;
+  font-size: 14px;
+  justify-content: center;
+  gap: 8px;
+}
+.monthPicker strong svg {
+  width: 17px;
+  color: var(--green);
+}
+.card.records {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.recordHeader {
+  padding: var(--pad);
+  gap: 16px;
+}
+.recordHeader .circle {
+  height: 52px;
+  width: 52px;
+}
+.recordHeader .circle svg {
+  width: 25px;
+  height: 25px;
+}
+.recordHeader small {
+  display: block;
+  margin-top: 5px;
+  max-width: 62ch;
+}
+.recordSearch {
+  margin-left: auto;
+  position: relative;
+  flex: 0 0 245px;
+}
+.recordSearch svg,
+.pickerField svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 15px;
+  width: 18px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.recordSearch input[type="search"] {
+  height: 44px;
+  padding-left: 42px;
+  border-radius: 28px;
+  font-size: 14px;
+}
+.records table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.records :is(th, td) {
+  padding: 16px 10px;
+}
+.records tr > :first-child {
+  padding-left: var(--pad);
+  width: 39%;
+}
+.records tr > :last-child {
+  padding-right: var(--pad);
+  width: 48px;
+  text-align: right;
+}
+.records thead th {
+  color: #506660;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-block: 13px;
+  background: #f2f6f1;
+}
+.records tr {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.records tbody tr:hover,
+.records tbody tr:focus-within {
+  background: #f8fbf4;
+}
+.recordLink {
+  font-weight: 750;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.recordLink:active {
+  transform: none;
+}
+.recordLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.recordLink .liftTone {
+  background: #e8f3ea;
+  color: var(--green);
+}
+.records td {
+  font-size: 14px;
+  color: var(--muted);
+}
+.records td > svg {
+  width: 18px;
+  vertical-align: middle;
+}
+.records tbody tr:hover td > svg {
+  color: var(--green);
+}
+.records .result {
+  color: #3a544d;
+}
+.result b {
+  font-weight: 800;
+  color: var(--green);
+  font-size: 17px;
+}
+.recordLink small,
+.result .mobileDate {
+  display: none;
+}
+.emptyRecord {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  text-align: center;
+  padding: 70px var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+/* Workout editor */
+dialog:has(.liftForm) {
+  width: min(600px, 96vw);
+}
+.liftForm,
+.liftForm .exercise {
+  grid-template-columns: minmax(0, 1fr);
+}
+.liftForm .exercise {
+  gap: 9px;
+  padding: 16px;
+}
+.liftForm .exercise:focus-within {
+  border-color: #acc7bb;
+}
+.liftForm .exercise:has(.pickerMenu) + small {
+  visibility: hidden;
+}
+.exercise button:not(.addSet, [role="option"]) {
+  color: var(--muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+.exercise button:not(.addSet, [role="option"]):hover {
+  color: #982f22;
+  background: #ffebe6;
+}
+.exercise button svg {
+  width: 17px;
+  height: 17px;
+}
+.exercisePicker,
+.pickerField {
+  position: relative;
+}
+.pickerField input[role="combobox"] {
+  padding: 0 38px 0 42px;
+  background: white;
+}
+.pickerField svg:last-child {
+  right: 12px;
+  left: auto;
+}
+.pickerField input:focus-visible,
+.setGrid :is(input, select):focus-visible {
+  outline: 3px solid #0866511c;
+  outline-offset: 0;
+  border-color: var(--green);
+}
+.pickerMenu {
+  z-index: 2;
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto;
+  padding: 5px;
+  border-radius: 15px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px #112d2826;
+  overflow-y: auto;
+  max-height: min(172px, 34dvh);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d8d0 white;
+}
+.pickerMenu button {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 8px 10px;
+  gap: 10px;
+  min-height: 40px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pickerMenu button svg {
+  color: var(--green);
+}
+.pickerMenu small {
+  margin-left: auto;
+  flex: none;
+  font-size: 12px;
+}
+.pickerMenu button:hover,
+.pickerMenu button[aria-selected="true"] {
+  background: #ecf6e1;
+}
+.setGrid {
+  display: grid;
+  grid-template-columns: 26px 1.3fr 1fr 1fr 30px;
+  gap: 10px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.setGrid > span:first-child,
+.setHead {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.setHead {
+  padding-top: 3px;
+  font-size: 12px;
+}
+.setGrid input[type="number"],
+.setGrid select {
+  height: 42px;
+  text-align: center;
+  padding: 0 5px;
+  border-radius: 10px;
+}
+.setGrid input[type="number"] {
+  appearance: textfield;
+}
+.setGrid input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.setGrid select {
+  background: #ecf5ef;
+  border-color: transparent;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 750;
+}
+.addSet {
+  background: #f1f6f0;
+  border-radius: 10px;
+  color: var(--green);
+  font-size: 14px;
+  height: 40px;
+  margin-top: 3px;
+  gap: 5px;
+}
+.addSet:hover {
+  background: var(--haze);
+}
+.formActions {
+  display: flex;
+  gap: 12px;
+}
+.formActions .btn {
+  padding: 0 8px;
+}
+.sportChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sportChoices button {
+  flex-direction: column;
+  padding: 13px 3px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  gap: 7px;
+}
+.sportChoices button svg {
+  color: var(--green);
+}
+.sportChoices button[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.sportChoices button:hover {
+  border-color: var(--green);
+}
+
+@media (max-width: 850px) {
+  .trainPage {
+    grid-template-columns: 100%;
+  }
+  .recordHeader {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .recordHeader > div:first-of-type {
+    flex: 1;
+  }
+  .recordSearch {
+    flex-basis: 100%;
+  }
+  .records tr > :first-child {
+    width: 38%;
+  }
+  .recordLink .circle {
+    display: none;
+  }
+}
+@media (max-width: 660px) {
+  .progressPage .intro,
+  .trainIntro {
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .monthNav {
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .monthNav .text {
+    display: flex;
+  }
+  .monthPicker {
+    padding: 2px;
+    gap: 0;
+  }
+  .monthPicker button {
+    width: 34px;
+    height: 36px;
+  }
+  .monthPicker strong {
+    font-size: 13px;
+    min-width: 111px;
+  }
+  .monthPicker strong svg,
+  .wideCell {
+    display: none;
+  }
+  .recordHeader .circle {
+    width: 42px;
+    height: 42px;
+  }
+  .recordHeader h2 {
+    font-size: 18px;
+  }
+  .recordHeader small {
+    font-size: 12px;
+  }
+  .records :is(td, th) {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .records tr > :first-child {
+    width: 48%;
+  }
+  .records tr > :last-child {
+    width: 26px;
+    padding-left: 0;
+    padding-right: 12px;
+  }
+  .records thead th {
+    font-size: 11px;
+  }
+  .recordLink {
+    font-size: 14px;
+  }
+  .result b {
+    font-size: 15px;
+  }
+  .recordLink small,
+  .result .mobileDate {
+    display: block;
+    font-size: 12px;
+    margin-top: 3px;
+  }
+}
+@media (max-width: 540px) {
+  .trainIntro .dates {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sessionCard .btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .sessionCard h2 {
+    gap: 6px;
+    font-size: 19px;
+  }
+  .trainPage .card {
+    padding: 17px;
+  }
+  dialog:has(.liftForm) .panel {
+    padding: 21px 14px;
+  }
+  .liftForm .exercise {
+    padding: 12px 0;
+    border: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--line);
+  }
+  .liftForm {
+    gap: 12px;
+  }
+  .setGrid {
+    gap: 5px;
+    grid-template-columns: 21px minmax(94px, 1.45fr) 1fr 1.1fr 28px;
+  }
+  .setGrid select {
+    padding: 0;
+    font-size: 13px;
+  }
+  .formActions {
+    gap: 7px;
+  }
+  .formActions .btn {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .formActions svg {
+    width: 16px;
+  }
+  .sportChoices button {
+    font-size: 12px;
+  }
+  .recordHeader {
+    align-items: start;
+  }
+  .pickerField input[role="combobox"] {
+    font-size: 15px;
+    padding-left: 36px;
+    padding-right: 29px;
+  }
+  .pickerField svg {
+    left: 10px;
+  }
+  .pickerMenu button {
+    gap: 7px;
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .liftForm .pair {
+    grid-template-columns: minmax(0, 1fr) 141px;
+    gap: 8px;
+  }
+  .liftForm .pair input[type="date"],
+  .liftForm .pair select {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .setGrid input[type="number"] {
+    font-size: 14px;
+    padding: 0 2px;
+  }
+}

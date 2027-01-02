@@ -2,6 +2,7 @@
 const routes: Record<string, RegExp> = {
   GET: /^(me|workouts|water\/history|weight\/history|health\/calories|notifications)$/,
   POST: /^(water|weight|workouts|v2\/sync)$/,
+  PUT: /^workouts\/[1-9]\d*$/,
   DELETE: /^(water|weight|workouts)\/[1-9]\d*$/,
   PATCH: /^notifications\/(read-all|\d+\/read)$/,
 };
@@ -18,7 +19,7 @@ async function forward(req: Request) {
       cache: "no-store",
       redirect: "error",
       headers: { authorization, "Content-Type": "application/json" },
-      body: req.method === "POST" ? await req.text() : undefined,
+      body: ["POST", "PUT"].includes(req.method) ? await req.text() : undefined,
       signal: AbortSignal.timeout(45000),
     });
     return new Response(result.body, {
@@ -33,4 +34,10 @@ async function forward(req: Request) {
     return new Response(null, { status: 502 });
   }
 }
-export { forward as GET, forward as POST, forward as PATCH, forward as DELETE };
+export {
+  forward as GET,
+  forward as POST,
+  forward as PUT,
+  forward as PATCH,
+  forward as DELETE,
+};

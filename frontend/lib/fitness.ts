@@ -39,13 +39,16 @@ export type WorkoutInput = {
     working_weight: number;
   }[];
 };
+export type LiftSet = { reps: number; weight: number; warmup?: boolean };
+export type Cardio = { activity: string; minutes: number; km?: number };
 export type Workout = {
   id: number;
   workout_day: string;
   workout_date: string;
   split: string;
   created_at: string;
-  exercises: { name: string; sets: { reps: number; weight: number }[] }[];
+  exercises: { name: string; sets: LiftSet[] }[];
+  cardio?: Cardio;
 };
 export type Weight = { id: number; created_at: string; weight: number };
 export type Water = { id: number; created_at: string; amount_ml: number };

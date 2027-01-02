@@ -21,23 +21,18 @@ import {
   totals,
   nutrients,
   shift,
-  summary,
+  type Workout,
   type Data,
 } from "@/lib/fitness";
 import { Brand, Dialog, InstallAndroid } from "./shared";
 import { tabs, journalView, type View } from "./navigation";
 import { Profile } from "./profile";
 import { Coach } from "./coach";
-import { HealthForm, MealForm, Targets, WorkoutForm } from "./forms";
-import {
-  Activity,
-  Home,
-  WeightChart,
-  Week,
-  Banner,
-  WorkoutList,
-  type Modal,
-} from "./dashboard";
+import { HealthForm, MealForm, Targets } from "./forms";
+import { CardioForm, WorkoutForm } from "./workout-form";
+import { Progress, Training } from "./training";
+import "./training.css";
+import { Activity, Home, type Modal } from "./dashboard";
 
 export default function Journal({ user }: { user: User }) {
   async function leave() {
@@ -51,6 +46,7 @@ export default function Journal({ user }: { user: User }) {
   const [selected, selectDate] = useState<string | null>(null);
   const date = selected ?? day(now);
   const pick = (d: string) => selectDate(d === day(now) ? null : d);
+  const [editing, setEditing] = useState<Workout>();
   const [modal, show] = useState<Modal | null>(null);
   const [error, warn] = useState("");
   const [offline, failed] = useState(false);
@@ -120,9 +116,10 @@ export default function Journal({ user }: { user: User }) {
     const timer = setTimeout(() => notify(""), 3000);
     return () => clearTimeout(timer);
   }, [message]);
-  function open(m: Modal | null) {
+  function open(m: Modal | null, workout?: Workout) {
     if (!lock.current) {
       warn("");
+      setEditing(workout);
       show(m);
     }
   }
@@ -249,54 +246,71 @@ export default function Journal({ user }: { user: User }) {
     train = view === "train",
     food = view === "meals",
     coach = view === "coach";
-  const monthly = data.workouts.filter(
-    (w) =>
-      w.workout_date.startsWith(today.slice(0, 7)) &&
-      w.workout_date <= today &&
-      w.workout_day !== "Rest",
-  );
+  const progress = view === "progress";
   const moveDay = (amount: number) =>
     pick(day(shift(new Date(date + "T12:00"), amount)));
-  const actions = (
-    <button
-      className="btn lime"
-      onClick={() => open(train ? "workout" : food ? "food" : "weight")}
-    >
-      <Plus />
-      {train ? "Log workout" : food ? "Log food" : "Log weight"}
-    </button>
+  const dates = (
+    <div className="dates">
+      <button
+        className="circle"
+        aria-label="Previous day"
+        onClick={() => moveDay(-1)}
+      >
+        <ChevronLeft />
+      </button>
+      <input
+        aria-label="Log date"
+        type="date"
+        value={date}
+        onChange={(e) => pick(e.target.value || today)}
+      />
+      <button
+        className="circle"
+        aria-label="Next day"
+        onClick={() => moveDay(1)}
+      >
+        <ChevronRight />
+      </button>
+      <button className="text" onClick={() => pick(today)}>
+        Today
+      </button>
+    </div>
   );
   return (
     <>
       {header}
       <main className={coach ? "wrap coachPage" : "wrap"}>
-        {!coach && !profile && (
-          <div className="between intro">
+        {!coach && !profile && !progress && (
+          <div className={train ? "between intro trainIntro" : "between intro"}>
             <div>
-              <div className="eyebrow">
-                <CalendarDays />
-                {now.toLocaleDateString("en-GB", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                })}
-              </div>
+              {!train && (
+                <div className="eyebrow">
+                  <CalendarDays />
+                  {now.toLocaleDateString("en-GB", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                  })}
+                </div>
+              )}
               <h1>
                 {home
                   ? greeting + (first ? ", " + first : "")
                   : train
                     ? "Train"
-                    : food
-                      ? "Meals"
-                      : "Progress"}
+                    : "Meals"}
               </h1>
             </div>
             {home ? (
               <button className="btn askCoach" onClick={() => go("coach")}>
                 <Sparkles /> Flow coach
               </button>
+            ) : train ? (
+              dates
             ) : (
-              actions
+              <button className="btn lime" onClick={() => open("food")}>
+                <Plus /> Log food
+              </button>
             )}
           </div>
         )}
@@ -317,178 +331,96 @@ export default function Journal({ user }: { user: User }) {
         {profile}
         {coach || profile ? null : home ? (
           <Home {...props} />
+        ) : progress ? (
+          <Progress {...props} />
+        ) : train ? (
+          <Training
+            {...props}
+            date={date}
+            edit={(w) => open(w.cardio ? "cardio" : "workout", w)}
+          />
         ) : (
           <>
-            {(train || food) && (
-              <div className="dates">
-                <button
-                  className="circle"
-                  aria-label="Previous day"
-                  onClick={() => moveDay(-1)}
-                >
-                  <ChevronLeft />
-                </button>
-                <input
-                  aria-label="Log date"
-                  type="date"
-                  value={date}
-                  onChange={(e) => pick(e.target.value || today)}
-                />
-                <button
-                  className="circle"
-                  aria-label="Next day"
-                  onClick={() => moveDay(1)}
-                >
-                  <ChevronRight />
-                </button>
-                <button className="text" onClick={() => pick(today)}>
-                  Today
-                </button>
-              </div>
-            )}
-            {train ? (
-              <div className="dashboard">
-                <div className="stack training">
-                  <Week {...props} selected={date} />
-                  <Banner {...props} />
+            {dates}
+            <div className="dashboard">
+              <section className="card nutrition">
+                <div className="between">
+                  <h2>Daily intake</h2>
+                  <button className="text" onClick={() => open("goals")}>
+                    Edit goals
+                  </button>
                 </div>
-                <div className="stack training">
-                  <WorkoutList
-                    items={data.workouts.filter((w) => w.workout_date === date)}
-                  />
-                  <section className="card">
-                    <h2>Training history</h2>
-                    {data.workouts.length === 0 && (
-                      <p>Log your first workout to start your history.</p>
+                {nutrients.map((n, i) => (
+                  <div key={n}>
+                    <div className="between">
+                      {["Calories", "Protein", "Carbs", "Fat"][i]}
+                      <span>
+                        {Math.round(sum[n])} / {target[n]} {i ? "g" : "kcal"}
+                      </span>
+                    </div>
+                    <progress max={target[n]} value={sum[n]} />
+                  </div>
+                ))}
+              </section>
+              <section className="card">
+                <h2>Food log</h2>
+                {!items.length && <p>No meals logged for this day.</p>}
+                {items.map(({ key, ...m }) => (
+                  <div className="row" key={key}>
+                    <span>
+                      {m.name}
+                      <small>
+                        {m.slot} · {m.qty} × {m.unit} ·{" "}
+                        {Math.round(m.qty * m.kcal)} kcal
+                      </small>
+                    </span>
+                    {m.planned && (
+                      <button
+                        className="text"
+                        disabled={busy}
+                        onClick={() =>
+                          save({
+                            type: "journal",
+                            key,
+                            payload: { ...m, planned: false },
+                          })
+                        }
+                      >
+                        <Check />
+                        Mark eaten
+                      </button>
                     )}
-                    {Array.from(
-                      new Set(data.workouts.map((w) => w.workout_date)),
-                    )
-                      .sort()
-                      .reverse()
-                      .map((d) => (
-                        <button
-                          key={d}
-                          className="row"
-                          onClick={() => {
-                            pick(d);
-                            window.scrollTo(0, 0);
-                          }}
-                        >
-                          {d}
-                          <span>
-                            {data.workouts
-                              .filter((w) => w.workout_date === d)
-                              .map((w) => w.workout_day)
-                              .join(", ")}
-                          </span>
-                        </button>
-                      ))}
-                  </section>
-                </div>
-              </div>
-            ) : food ? (
-              <div className="dashboard">
-                <section className="card nutrition">
-                  <div className="between">
-                    <h2>Daily intake</h2>
-                    <button className="text" onClick={() => open("goals")}>
-                      Edit goals
+                    <button
+                      aria-label={"Remove " + m.name}
+                      disabled={busy}
+                      onClick={() => {
+                        if (confirm("Remove " + m.name + " from your journal?"))
+                          save({ type: "journal", key, payload: null });
+                      }}
+                    >
+                      <Trash2 />
                     </button>
                   </div>
-                  {nutrients.map((n, i) => (
-                    <div key={n}>
-                      <div className="between">
-                        {["Calories", "Protein", "Carbs", "Fat"][i]}
-                        <span>
-                          {Math.round(sum[n])} / {target[n]} {i ? "g" : "kcal"}
-                        </span>
-                      </div>
-                      <progress max={target[n]} value={sum[n]} />
-                    </div>
-                  ))}
-                </section>
-                <section className="card">
-                  <h2>Food log</h2>
-                  {!items.length && <p>No meals logged for this day.</p>}
-                  {items.map(({ key, ...m }) => (
-                    <div className="row" key={key}>
-                      <span>
-                        {m.name}
-                        <small>
-                          {m.slot} · {m.qty} × {m.unit} ·{" "}
-                          {Math.round(m.qty * m.kcal)} kcal
-                        </small>
-                      </span>
-                      {m.planned && (
-                        <button
-                          className="text"
-                          disabled={busy}
-                          onClick={() =>
-                            save({
-                              type: "journal",
-                              key,
-                              payload: { ...m, planned: false },
-                            })
-                          }
-                        >
-                          <Check />
-                          Mark eaten
-                        </button>
-                      )}
-                      <button
-                        aria-label={"Remove " + m.name}
-                        disabled={busy}
-                        onClick={() => {
-                          if (
-                            confirm("Remove " + m.name + " from your journal?")
-                          )
-                            save({ type: "journal", key, payload: null });
-                        }}
-                      >
-                        <Trash2 />
-                      </button>
-                    </div>
-                  ))}
-                </section>
-              </div>
-            ) : (
-              <div className="dashboard">
-                <section className="card stats">
-                  <h2>
-                    {now.toLocaleDateString("en-GB", { month: "long" })}{" "}
-                    training
-                  </h2>
-                  <div className="trio">
-                    {[
-                      monthly.length,
-                      ...(["sets", "reps"] as const).map((k) =>
-                        monthly.reduce((s, w) => s + summary(w)[k], 0),
-                      ),
-                    ].map((v, i) => (
-                      <div key={i}>
-                        <b>{v}</b>
-                        {["Workouts", "Sets", "Reps"][i]}
-                      </div>
-                    ))}
-                  </div>
-                  <p>
-                    {monthly
-                      .reduce((s, w) => s + summary(w).volume, 0)
-                      .toLocaleString()}{" "}
-                    kg total volume
-                  </p>
-                </section>
-                <WeightChart {...props} />
-                <WorkoutList items={monthly} monthly />
-                <Activity {...props} />
-              </div>
-            )}
+                ))}
+              </section>
+            </div>
           </>
         )}
       </main>
       {modal && (
-        <Dialog key={modal} close={() => open(null)} busy={busy} error={error}>
+        <Dialog
+          key={modal}
+          close={() => open(null)}
+          busy={busy}
+          error={error}
+          label={
+            modal === "workout"
+              ? "Workout"
+              : modal === "cardio"
+                ? "Cardio"
+                : undefined
+          }
+        >
           {modal === "goals" ? (
             <Targets {...props} />
           ) : modal === "food" ? (
@@ -496,7 +428,18 @@ export default function Journal({ user }: { user: User }) {
           ) : modal === "water" || modal === "weight" ? (
             <HealthForm water={modal === "water"} {...props} />
           ) : modal === "workout" ? (
-            <WorkoutForm save={save} date={train ? date : today} />
+            <WorkoutForm
+              save={save}
+              data={data}
+              editing={editing}
+              date={train ? date : today}
+            />
+          ) : modal === "cardio" ? (
+            <CardioForm
+              save={save}
+              editing={editing}
+              date={train ? date : today}
+            />
           ) : modal === "activity" ? (
             <Activity {...props} all />
           ) : (

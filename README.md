@@ -11,13 +11,21 @@ Use the top navigation on desktop or the bottom tabs on mobile. If you open a li
 | Section | What you can do |
 | --- | --- |
 | [Home](https://fitflow9.vercel.app/#home) | Check calorie, protein and water rings, add food or water, start a workout and review recent activity. |
-| [Train](https://fitflow9.vercel.app/#train) | Record exercises, sets, reps and weights. Pick a day to review past sessions. |
+| [Train](https://fitflow9.vercel.app/#train) | Log strength and cardio, or choose a day to review and edit sessions. |
 | [Meals](https://fitflow9.vercel.app/#meals) | Search the food catalog, add custom foods and plan meals. Only meals marked as eaten count toward daily totals. |
-| [Progress](https://fitflow9.vercel.app/#progress) | Review monthly training volume, workouts, sets and reps. Change the date range on the weight chart to compare trends. |
+| [Progress](https://fitflow9.vercel.app/#progress) | Choose a month, search personal records and select a row to open that training day. The body weight chart is on Home. |
 | [Coach](https://fitflow9.vercel.app/#coach) | Log entries in plain language, look up nutrition and check today’s totals. |
 | [Profile](https://fitflow9.vercel.app/#profile) | View your account, edit nutrition and training goals, log weight, review activity, open notifications or sign out. |
 
 In **Train** and **Meals**, use the arrows to move one day at a time or select **Today** to return to the current date. The [older profile link](https://fitflow9.vercel.app/profile) also opens the Profile tab.
+
+### Training and monthly records
+
+In **Train → Log workout**, search the exercise library and past entries or type a custom name. **Add set** copies the previous reps and load into a new working set. Edit each row independently. Leave kg blank for bodyweight. Use **Edit workout** to correct older sessions, which count as working sets until marked otherwise.
+
+**Log cardio** saves the activity, duration in minutes and optional distance in kilometres. Cardio counts toward training days and stays separate from lifting sets, reps and volume.
+
+Progress starts on the current calendar month and ignores future dates and rest days. The heaviest working set wins, with more reps breaking ties. Bodyweight records use the most reps. Warm-ups remain in training history and never earn a PR. Cardio uses the longest distance, with less time breaking ties. If an activity has no distances in the month, its longest duration wins.
 
 ## Install on Android
 
@@ -67,6 +75,7 @@ The [web client](frontend/lib/client.ts) sends authenticated requests to the sam
 - `GET /me` initializes the profile.
 - `POST /v2/sync` exchanges meals and goals using microsecond revisions and deletion markers. Foods logged together in chat sync in one request, each with its own key.
 - Workouts, water, weight and notifications use separate endpoints. Undo uses meal keys or the saved workout, water or weight ID. Health timestamps without a timezone are treated as UTC before grouping by local date.
+- The [workout adapter](frontend/lib/training.ts) groups consecutive identical sets for the shared workout API. It marks warm-ups in the split and exercise labels, and stores cardio as one unloaded activity with a readable time and distance. Older mobile clients may display separate exercise rows for different loads and one set for a cardio session. The web client combines these rows on load. Edits use `PUT /workouts/{id}`.
 
 The [legacy Express chat controller](backend/controllers/chatController.js) references Groq and defaults to `llama-3.3-70b-versatile`. The [deployment excludes](.vercelignore) the `backend/` directory. You do not need a Groq key to run the website.
 

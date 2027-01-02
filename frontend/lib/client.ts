@@ -1,6 +1,7 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth, type User } from "firebase/auth";
 import { apiRequest } from "./transport";
+import { readWorkout, type ApiWorkout } from "./training";
 import {
   revision,
   session,
@@ -8,7 +9,6 @@ import {
   type Change,
   type Payload,
   type WorkoutInput,
-  type Workout,
   type Water,
   type Weight,
 } from "./fitness";
@@ -42,7 +42,7 @@ export async function load(user: User): Promise<Data> {
   const [entries, workouts, water, weights, calories, alerts] =
     await Promise.all([
       request<Change[]>(user, "v2/sync", []),
-      request<Workout[]>(user, "workouts"),
+      request<ApiWorkout[]>(user, "workouts"),
       request<Water[]>(user, "water/history"),
       request<Weight[]>(user, "weight/history"),
       request<{ target_calories: number }[]>(user, "health/calories"),
@@ -52,7 +52,7 @@ export async function load(user: User): Promise<Data> {
     name: me.name || user.displayName || "",
     target: calories[0]?.target_calories || 2000,
     entries,
-    workouts,
+    workouts: workouts.map(readWorkout),
     water,
     weights,
     alerts,
@@ -64,7 +64,7 @@ export type Action =
   | { type: "batch"; rows: RowUpdate[] }
   | { type: "undo"; resource: "workouts" | "weight" | "water"; id: number }
   | { type: "water" | "weight"; value: number }
-  | { type: "workout"; input: WorkoutInput }
+  | { type: "workout"; input: WorkoutInput; id?: number }
   | { type: "read" };
 export async function change(
   user: User,
@@ -112,6 +112,18 @@ export async function change(
       return { ...d, weights: [entry, ...d.weights] };
     }
     case "workout": {
+      const saved = readWorkout(session(action.input, now));
+      if (action.id !== undefined) {
+        await request(user, "workouts/" + action.id, action.input, "PUT");
+        return {
+          ...d,
+          workouts: d.workouts.map((w) =>
+            w.id === action.id
+              ? { ...saved, id: w.id, created_at: w.created_at }
+              : w,
+          ),
+        };
+      }
       const { workout_id } = await request<{ workout_id: number }>(
         user,
         "workouts",
@@ -119,10 +131,7 @@ export async function change(
       );
       return {
         ...d,
-        workouts: [
-          { ...session(action.input, now), id: workout_id },
-          ...d.workouts,
-        ],
+        workouts: [{ ...saved, id: workout_id }, ...d.workouts],
       };
     }
     case "read":

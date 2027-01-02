@@ -24,9 +24,9 @@ const features = [
     title: "Workouts",
     icon: Dumbbell,
     tone: "lime",
-    description: "Log exercises, sets, reps and weights for each session.",
+    description: "Track strength sets, warm-ups and cardio in one place.",
     details:
-      "Choose a training focus, pick exercises from the FitFlow library or enter your own. Open a previous training day to see what you lifted last time.",
+      "Search your recent exercises and the FitFlow library or enter your own. Set the reps and weight for each set, or log cardio with duration and distance.",
   },
   {
     title: "Nutrition",
@@ -48,9 +48,9 @@ const features = [
     title: "Progress",
     icon: TrendingUp,
     tone: "lilac",
-    description: "See weight trends, weekly training days and monthly totals.",
+    description: "Check your personal records for each exercise by month.",
     details:
-      "Compare weight entries over a week, a month or a year. Check how often you trained and see the total weight you lifted across your sets this month.",
+      "Pick a month to see your best working set for every exercise and your longest cardio sessions. Open any record to review the training day.",
   },
 ];
 

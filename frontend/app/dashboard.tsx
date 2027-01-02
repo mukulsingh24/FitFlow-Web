@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   Check,
-  ChevronRight,
+  HeartPulse,
   Droplet,
   Dumbbell,
   Plus,
@@ -26,14 +26,15 @@ import {
   totals,
   summary,
   type Data,
-  type Workout,
 } from "@/lib/fitness";
+import { cardioLabel } from "@/lib/training";
 import type { View } from "./navigation";
 export type Modal =
   | "food"
   | "water"
   | "weight"
   | "workout"
+  | "cardio"
   | "goals"
   | "activity"
   | "alerts";
@@ -240,10 +241,12 @@ export function Activity({
       time: stamp(x.created_at),
     })),
     ...data.workouts.map((w) => ({
-      icon: Dumbbell,
-      color: "lime",
-      title: w.workout_day + " workout",
-      sub: summary(w).sets + " sets · " + summary(w).reps + " reps",
+      icon: w.cardio ? HeartPulse : Dumbbell,
+      color: w.cardio ? "sky" : "lime",
+      title: w.cardio?.activity ?? w.workout_day + " workout",
+      sub: w.cardio
+        ? cardioLabel(w.cardio)
+        : summary(w).sets + " sets · " + summary(w).reps + " reps",
       time: stamp(w.created_at),
     })),
   ].sort((a, b) => b.time.valueOf() - a.time.valueOf());
@@ -410,45 +413,6 @@ export function WeightChart({ data, open, now }: Context) {
       ) : (
         <p>Log a weight to see your trend for this period.</p>
       )}
-    </section>
-  );
-}
-export function WorkoutList({
-  items,
-  monthly = false,
-}: {
-  items: Workout[];
-  monthly?: boolean;
-}) {
-  return (
-    <section className="card">
-      <h2>Workouts</h2>
-      {!items.length && (
-        <p>No workouts logged {monthly ? "this month" : "for this date"}.</p>
-      )}
-      {items.map((w) => (
-        <details key={w.id}>
-          <summary className="row">
-            <span className="circle lime">
-              <Dumbbell />
-            </span>
-            <span>
-              {w.workout_day}
-              <small>
-                {fmt(new Date(w.workout_date + "T12:00"))} · {summary(w).sets}{" "}
-                sets · {num(summary(w).volume)} kg
-              </small>
-            </span>
-            <ChevronRight />
-          </summary>
-          {w.exercises.map((e, i) => (
-            <p key={i}>
-              {e.name} ·{" "}
-              {e.sets.map((s) => s.reps + " × " + s.weight + " kg").join(", ")}
-            </p>
-          ))}
-        </details>
-      ))}
     </section>
   );
 }
